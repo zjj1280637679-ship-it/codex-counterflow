@@ -2,8 +2,8 @@
   "tape": {
     "skin": "none",
     "packs": [],
-    "bytes": 272041,
-    "sha256": "72f15f22751b2c420cc600efa555f129fec382a133ea2511c2c8a14f6293012b"
+    "bytes": 272040,
+    "sha256": "3dc261a8ab0a09a9b589794c6caa7a35852dc356b2c40b24d66764fdb4256d68"
   },
   "zephyr": {
     "skin": "zephyr",
@@ -13,8 +13,8 @@
       "zephyr",
       "gravity"
     ],
-    "bytes": 4521250,
-    "sha256": "9cdd270f4dfc2d7262c03282fc3078d7491eff81d8d238b43677e8b74c20efe4"
+    "bytes": 4521249,
+    "sha256": "1093178bd566775def6557226114a08293dfef38a71b50d6a3920eb27e591bcd"
   },
   "levity": {
     "skin": "zephyr",
@@ -25,7 +25,7 @@
       "gravity",
       "white-dragon"
     ],
-    "bytes": 8101115,
-    "sha256": "161da3c19739850a4b21816d2f5a49ee23530ff6d02b78c1c2e4f427779fe30f"
+    "bytes": 8151210,
+    "sha256": "c06580159e8849174f1f690972b61661a6cf97322fc40226f2b1c27d0a037f0a"
   }
 }
