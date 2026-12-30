@@ -1,6 +1,8 @@
 const copyBook={
   "zh": {
     "navPlay": "在线试玩",
+    "pauseScene": "暂停背景动画",
+    "playScene": "播放背景动画",
     "navFilm": "演示短片",
     "navStart": "安装",
     "name": "逆流画布",
@@ -57,6 +59,8 @@ const copyBook={
   },
   "en": {
     "navPlay": "Play",
+    "pauseScene": "Pause background animation",
+    "playScene": "Play background animation",
     "navFilm": "Film",
     "navStart": "Install",
     "name": "Counterflow",
@@ -113,6 +117,8 @@ const copyBook={
   },
   "ja": {
     "navPlay": "試す",
+    "pauseScene": "背景アニメーションを一時停止",
+    "playScene": "背景アニメーションを再生",
     "navFilm": "動画",
     "navStart": "導入",
     "name": "逆流キャンバス",
