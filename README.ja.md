@@ -10,6 +10,8 @@
 
 [![夜の麦畑と白い竜](site/media/cover.jpg)](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=ja#stage)
 
+[オフライン展示 · 3 版のデモと字幕動画](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.1/counterflow-gallery.zip)  ·  **index.html**
+
 </div>
 
 Counterflow はコミュニティが独自に開発した Codex 用の会話パネルです。新しい行は下から浮かび、上端に並びます。書き換え中の行は画面に残ります。読み取り時は原文を走査し、削除は赤、追加は緑で示します。画像も同じ巻物に並び、対応関係が明らかな場合は変更前後を比較できます。

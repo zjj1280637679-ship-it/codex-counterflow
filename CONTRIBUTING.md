@@ -30,6 +30,8 @@ python -B tools/build.py
 python -B tests/release.py
 ```
 
+To package a fully offline copy of the gallery after building, use `python -B tools/gallery.py`. Open `dist/gallery/index.html` or distribute `dist/counterflow-gallery.zip`.
+
 The generated files are `runtime/panel.html`, `runtime/terminal.js`, the OPTIONS block of `runtime/selection_policy.py` and the full edition's `packs/enabled.json`. Other runtime files are sources. The full build writes three ZIPs, checksums and a static website under `dist/`. Each ZIP contains a local marketplace, one plugin configuration and preview.html. For a clean publication, use a fresh clone so dist contains no old files.
 
 ## Check the boundaries

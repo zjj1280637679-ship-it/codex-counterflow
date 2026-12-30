@@ -10,6 +10,8 @@
 
 [![夜幕下的麦田、远舰与白龙](site/media/cover.jpg)](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=zh#stage)
 
+[离线图文站 · 含三版试玩和字幕视频](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.1/counterflow-gallery.zip)  ·  **index.html**
+
 </div>
 
 Counterflow 是一个由社区独立开发的 Codex 侧栏插件。新行从底部上浮，在顶端停靠。旧行写完再离开。读文件时扫过原文，改写时原地红删绿写。图片占用卷轴中的行位，明确知道新旧关系时才显示前后对照。

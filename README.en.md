@@ -10,6 +10,8 @@
 
 [![Levity hovering above the fields at night](site/media/cover.jpg)](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=en#stage)
 
+[Offline gallery · 3 demos and captioned video](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.1/counterflow-gallery.zip)  ·  **index.html**
+
 </div>
 
 Counterflow is an independent Codex thread panel. Lines float up from the bottom and dock at the top. An edit stays on the page until it finishes. Read events scan the source. Changes appear in red and green. Images take up space on the same scroll, with a wipe only when a before/after pair is known.
