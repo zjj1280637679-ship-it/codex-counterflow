@@ -12,6 +12,41 @@ if(index<0)index=2
 let sizes={}, stage=null
 const movie=$('#movie')
 const alphabet=()=>copyBook[language]
+// Only request the visible orientation, and keep the still if playback is unavailable.
+const ambient=$('#ambient'), motion=$('#motion'), splash=$('#top')
+const narrow=matchMedia('(max-width:700px)'), reduced=matchMedia('(prefers-reduced-motion:reduce)')
+let visible=false, animate=!reduced.matches && !navigator.connection?.saveData
+function motionLabel(){
+  const t=alphabet()
+  motion.title=animate?t.pauseScene:t.playScene
+  motion.setAttribute('aria-label',motion.title)
+}
+function syncScene(){
+  const file='media/'+(narrow.matches?'portrait':'cover')+'.mp4'
+  if(ambient.getAttribute('src')!==file)ambient.classList.remove('ready')
+  const play=visible && animate && !document.hidden && movie.paused
+  splash.classList.toggle('moving',play)
+  motionLabel()
+  if(!play){ambient.pause();return}
+  if(ambient.getAttribute('src')!==file)ambient.src=file
+  ambient.muted=true
+  ambient.play().catch(e=>{
+    if(e.name!=='AbortError'){animate=false;syncScene()}
+  })
+}
+ambient.onplaying=()=>ambient.classList.add('ready')
+ambient.onerror=()=>{ambient.classList.remove('ready');motion.hidden=true;animate=false;syncScene()}
+motion.onclick=()=>{animate=!animate;syncScene()}
+motion.hidden=false
+reduced.onchange=()=>{animate=!reduced.matches && !navigator.connection?.saveData;syncScene()}
+narrow.onchange=syncScene
+document.addEventListener('visibilitychange',syncScene)
+movie.addEventListener('play',syncScene)
+movie.addEventListener('pause',syncScene)
+new IntersectionObserver(([entry])=>{
+  visible=entry.intersectionRatio>.05
+  syncScene()
+},{threshold:.05}).observe(splash)
 function remember(){
   const query=new URLSearchParams({lang:language,edition:key()})
   history.replaceState(null,'','?'+query+location.hash)
@@ -49,6 +84,7 @@ function run(){
   describe()
 }
 function localize(){
+  motionLabel()
   const t=alphabet()
   document.documentElement.lang=language==='zh'?'zh-CN':language
   document.title=t.name+' · '+(language==='en'?'Codex Canvas':'Counterflow')
