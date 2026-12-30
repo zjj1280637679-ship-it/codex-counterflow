@@ -1,0 +1,170 @@
+const copyBook={
+  "zh": {
+    "navPlay": "在线试玩",
+    "navFilm": "演示短片",
+    "navStart": "安装",
+    "name": "逆流画布",
+    "tagline": "让代码浮起来。",
+    "about": "在 Codex 对话旁，读过的文档、改写的代码和图片沿着同一张画布上浮。白龙循着光标，点亮正在变化的那一行。",
+    "play": "在浏览器试玩",
+    "watch": "看三版同屏",
+    "choose": "同一张纸带，三种风景",
+    "same": "选择一版，跟着灯塔任务看一遍。切换版本将从头播放。模拟数据仅在浏览器里演出，不连接你的 Codex。",
+    "editions": [
+      [
+        "纯纸带",
+        "保留行号、扫描、原地红删绿写和图片对照。"
+      ],
+      [
+        "长风",
+        "飞船停在远方。蓝蝶穿过麦田，把沿途的字符轻轻推开。"
+      ],
+      [
+        "白龙",
+        "白龙随目标移动，浮游星指向字幕。关掉角色，纸带照常工作。"
+      ]
+    ],
+    "how": "如何安装",
+    "newWindow": "单独打开",
+    "run": "开始演出",
+    "wait": "静帧",
+    "live": "模拟中",
+    "download": "下载",
+    "hint": "右上角齿轮可切换昼夜、调整行数。画布内的操作界面和示例任务为中文。",
+    "film": "点亮灯塔",
+    "filmText": "同一份模拟输入，三套画布同步演出。第 14 秒，亮灯条件从晚上八点之后改到傍晚六点起。留意右侧的浮游星。",
+    "ch0": "阅读手记",
+    "ch1": "改写原文",
+    "ch2": "修改代码",
+    "ch3": "图片对照",
+    "system": "备好整个舞台，按需入场。",
+    "mechanism": "白龙版带着五个可选模块。首次打开时，只有长风和白龙上场。改选另一套皮肤时，画布才请求它的贴图。",
+    "core": "常驻",
+    "scene": "场景",
+    "actor": "角色",
+    "tool": "工具",
+    "footnote": "金色标记为白龙版默认激活项。这里借鉴 MoE 的稀疏激活思路。程序用配置和用户选择分配工作，无需额外模型。离线单文件预演内嵌所选版本的全部贴图。",
+    "setup": "从一张纸带开始",
+    "offline": "下载任一版本并解压，打开 preview.html 即可离线观看。若要在 Codex 使用该版本，请按压缩包内的 INSTALL.md 安装。",
+    "releases": "查看三个版本与校验和",
+    "native": "在 Codex 中安装白龙版",
+    "command": "需要支持插件与对话侧栏的 Codex，以及可用 python 命令启动的 Python 3.10+。安装完成后，重新打开对话侧栏，选择「GPT · 逆流画布」。",
+    "copy": "复制命令",
+    "copied": "已复制",
+    "manual": "请手动复制",
+    "privacy": "预览版在本机读取当前对话的工作记录。终端输出、代码与图片可能含私人信息，投屏前请确认取材范围。不同客户端与存储版本的兼容性待验证。",
+    "read": "安装、隐私与排查"
+  },
+  "en": {
+    "navPlay": "Play",
+    "navFilm": "Film",
+    "navStart": "Install",
+    "name": "Counterflow",
+    "tagline": "Watch the work rise.",
+    "about": "A living scroll beside your Codex thread. Documents, edits and images drift upward. A little white dragon follows the cursor and lights up each change.",
+    "play": "Try in browser",
+    "watch": "Watch all three",
+    "choose": "One scroll. Three editions.",
+    "same": "Choose an edition to replay the lighthouse task from the start. The browser demo uses synthetic events and never connects to your Codex.",
+    "editions": [
+      [
+        "The scroll",
+        "Scan text, follow deletions in red and additions in green, and compare images."
+      ],
+      [
+        "The meadow",
+        "A ship hangs on the horizon. A blue butterfly nudges the letters as it passes."
+      ],
+      [
+        "The dragon",
+        "A floating star follows the edit. Switch off the dragon and the scroll keeps moving."
+      ]
+    ],
+    "how": "How to install",
+    "newWindow": "Open demo",
+    "run": "Play demo",
+    "wait": "STILL",
+    "live": "DEMO",
+    "download": "Download",
+    "hint": "Use the gear to switch day and night or change the row count. The in-canvas controls and sample task are in Chinese.",
+    "film": "Light the lighthouse",
+    "filmText": "Three simultaneous views of one simulated task. At 00:14, the light switches from after 8 pm to 6 pm onward. Follow the star on the right.",
+    "ch0": "Read notes",
+    "ch1": "Edit in place",
+    "ch2": "Patch code",
+    "ch3": "Compare images",
+    "system": "Keep a cast. Cue only who you need.",
+    "mechanism": "Levity ships with five optional packs. Two mount on a fresh start. Switch to another illustrated scene and the canvas requests its textures then.",
+    "core": "Always",
+    "scene": "Scenes",
+    "actor": "Actor",
+    "tool": "Tool",
+    "footnote": "Gold marks Levity’s default selection. Inspired by sparse activation in MoE, ordinary settings choose the packs. No extra model runs. Single-file offline demos embed every texture in their edition.",
+    "setup": "Start with the scroll",
+    "offline": "Unzip any edition and open preview.html for an offline replay. To install that edition in Codex, follow the included INSTALL.md.",
+    "releases": "All editions and checksums",
+    "native": "Install Levity in Codex",
+    "command": "Use a Codex client with plugins and thread panels, and Python 3.10+ available as python. After installation, reopen the thread panel and select “GPT · 逆流画布”.",
+    "copy": "Copy commands",
+    "copied": "Copied",
+    "manual": "Select and copy below",
+    "privacy": "The preview reads local work records for the current thread. Commands, code and images may contain private data. Check capture settings before sharing your screen. Client and storage compatibility can vary.",
+    "read": "Setup, privacy and troubleshooting"
+  },
+  "ja": {
+    "navPlay": "試す",
+    "navFilm": "動画",
+    "navStart": "導入",
+    "name": "逆流キャンバス",
+    "tagline": "コードが、舞い上がる。",
+    "about": "Codex の会話の隣で、読んだ文書、コードの変更、画像が一枚の巻物を上っていきます。白い竜がカーソルを追い、書き換わる行を照らします。",
+    "play": "ブラウザで試す",
+    "watch": "3 版を見比べる",
+    "choose": "一枚の巻物、三つの景色",
+    "same": "版を選ぶと灯台のタスクを最初から再生します。デモは架空の入力を使い、あなたの Codex には接続しません。",
+    "editions": [
+      [
+        "巻物",
+        "行番号、読み取り、赤の削除と緑の追加、画像の比較を表示。"
+      ],
+      [
+        "麦畑",
+        "遠くに浮かぶ船。青い蝶が麦畑を飛び、通り道の文字をそっと押し分けます。"
+      ],
+      [
+        "白い竜",
+        "竜が移動し、星が編集中の文字を照らします。竜を外しても巻物は動き続けます。"
+      ]
+    ],
+    "how": "導入方法",
+    "newWindow": "別のタブで開く",
+    "run": "再生する",
+    "wait": "静止画",
+    "live": "デモ",
+    "download": "入手",
+    "hint": "右上の歯車で昼夜と行数を変更できます。キャンバス内の設定とサンプルは中国語です。",
+    "film": "灯台に明かりを",
+    "filmText": "同じ架空のタスクを 3 版で同時に再生します。14 秒付近で点灯条件を 20 時過ぎから 18 時以降に変更。右の星を追ってみてください。",
+    "ch0": "文書を読む",
+    "ch1": "その場で編集",
+    "ch2": "コードを修正",
+    "ch3": "画像を比較",
+    "system": "舞台は広く、出番は少なく。",
+    "mechanism": "Levity には追加モジュールが五つ。初回に動くのは長風と白竜だけです。別の背景を選ぶと、その時点で必要なテクスチャを読み込みます。",
+    "core": "常時",
+    "scene": "背景",
+    "actor": "キャラ",
+    "tool": "ツール",
+    "footnote": "金色が初期設定で有効なモジュールです。MoE の疎な活性化を参考に、設定に従って選択します。追加のモデルは使いません。単一ファイルのオフライン版には同梱の全画像が埋め込まれています。",
+    "setup": "巻物から始める",
+    "offline": "お好きな版を解凍し、preview.html を開くとオフラインで試せます。Codex で使う場合は同梱の INSTALL.md をご覧ください。",
+    "releases": "各版とチェックサム",
+    "native": "Codex に Levity を導入",
+    "command": "プラグインと会話サイドパネルに対応した Codex と、python で実行できる Python 3.10 以上が必要です。導入後にサイドパネルを開き直し、「GPT · 逆流画布」を選択します。",
+    "copy": "コマンドをコピー",
+    "copied": "コピーしました",
+    "manual": "下の文を選択してコピー",
+    "privacy": "このプレビューは現在の会話のローカル作業記録を読み取ります。コマンド、コード、画像に個人情報が含まれる場合があります。画面共有の前に設定を確認してください。クライアントや保存形式により動作が異なります。",
+    "read": "導入・プライバシー・トラブル対応"
+  }
+};

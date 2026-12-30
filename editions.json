@@ -1,0 +1,31 @@
+{
+  "tape": {
+    "skin": "none",
+    "packs": [],
+    "bytes": 271746,
+    "sha256": "cdaa6a0743e1b46501778ed5b968254c4d9735a065f5abadf886da84f502f8ca"
+  },
+  "zephyr": {
+    "skin": "zephyr",
+    "packs": [
+      "mist",
+      "horizon",
+      "zephyr",
+      "gravity"
+    ],
+    "bytes": 4520955,
+    "sha256": "c89a2bbc8e932f3d44ddb48d64b89d539af8d3c74590eda9353af672ce86ee22"
+  },
+  "levity": {
+    "skin": "zephyr",
+    "packs": [
+      "mist",
+      "horizon",
+      "zephyr",
+      "gravity",
+      "white-dragon"
+    ],
+    "bytes": 7553541,
+    "sha256": "c3775cc22d1c9336aaae972e523c233010a694243f520c42dc9075e2f4167d50"
+  }
+}
