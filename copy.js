@@ -23,7 +23,7 @@ const copyBook={
       ],
       [
         "白龙",
-        "白龙随目标移动，浮游星指向字幕。关掉角色，纸带照常工作。"
+        "白龙抬指阅读，推掌改写。浮游星跟着光标走。关掉角色，纸带照常工作。"
       ]
     ],
     "how": "如何安装",
@@ -35,6 +35,7 @@ const copyBook={
     "hint": "右上角齿轮可切换昼夜、调整行数。画布内的操作界面和示例任务为中文。",
     "film": "点亮灯塔",
     "filmText": "同一份模拟输入，三套画布同步演出。第 14 秒，亮灯条件从晚上八点之后改到傍晚六点起。留意右侧的浮游星。",
+    "motionFilm": "看白龙的完整动作 · 待机、阅读、施法 · 00:19",
     "ch0": "阅读手记",
     "ch1": "改写原文",
     "ch2": "修改代码",
@@ -81,7 +82,7 @@ const copyBook={
       ],
       [
         "The dragon",
-        "A floating star follows the edit. Switch off the dragon and the scroll keeps moving."
+        "Levity points as she reads and casts as she edits. Her star tracks the cursor. The scroll works with or without her."
       ]
     ],
     "how": "How to install",
@@ -93,6 +94,7 @@ const copyBook={
     "hint": "Use the gear to switch day and night or change the row count. The in-canvas controls and sample task are in Chinese.",
     "film": "Light the lighthouse",
     "filmText": "Three simultaneous views of one simulated task. At 00:14, the light switches from after 8 pm to 6 pm onward. Follow the star on the right.",
+    "motionFilm": "Watch Levity idle, read and cast · 00:19",
     "ch0": "Read notes",
     "ch1": "Edit in place",
     "ch2": "Patch code",
@@ -139,7 +141,7 @@ const copyBook={
       ],
       [
         "白い竜",
-        "竜が移動し、星が編集中の文字を照らします。竜を外しても巻物は動き続けます。"
+        "読むときは指を上げ、書き換えるときは手をかざします。星はカーソルを追い、竜をオフにしても巻物は動き続けます。"
       ]
     ],
     "how": "導入方法",
@@ -151,6 +153,7 @@ const copyBook={
     "hint": "右上の歯車で昼夜と行数を変更できます。キャンバス内の設定とサンプルは中国語です。",
     "film": "灯台に明かりを",
     "filmText": "同じ架空のタスクを 3 版で同時に再生します。14 秒付近で点灯条件を 20 時過ぎから 18 時以降に変更。右の星を追ってみてください。",
+    "motionFilm": "白竜の待機・読み取り・詠唱を見る · 00:19",
     "ch0": "文書を読む",
     "ch1": "その場で編集",
     "ch2": "コードを修正",

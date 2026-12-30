@@ -33,3 +33,5 @@ header a:hover,.textlink:hover,footer a:hover,.bar a:hover,.watch:hover{color:va
 :lang(ja) h1{font-size:min(6.05vw,94px);letter-spacing:.005em}
 @media(max-width:700px){:lang(ja) h1{font-size:min(11.45vw,63px)}.glint{display:none}.cabinet{scroll-margin-top:10px}}
 #boot[hidden]{display:none}
+
+#film .textlink{margin:24px auto 0;justify-content:center;text-align:center;color:var(--gold)}#film .textlink:hover{text-decoration:underline}
