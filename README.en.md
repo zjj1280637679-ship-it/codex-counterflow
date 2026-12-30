@@ -6,7 +6,7 @@
 
 **A scroll for Codex, with a little dragon that follows your edits.**
 
-[Try in your browser](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=en#stage)　 ·　 [Watch the comparison](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=en#film)　 ·　 [Download preview](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/tag/v0.12.0-preview.1)
+[Try in your browser](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=en#stage)　 ·　 [Watch the comparison](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=en#film)　 ·　 [Download preview](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/tag/v0.12.0-preview.2)
 
 <a href="https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=en#stage">
   <picture>
@@ -15,7 +15,7 @@
   </picture>
 </a>
 
-[Offline gallery · 3 demos and captioned video](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.1/counterflow-gallery.zip)  ·  **index.html**
+[Offline gallery · 3 demos and captioned video](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.2/counterflow-gallery.zip)  ·  **index.html**
 
 </div>
 
@@ -31,11 +31,11 @@ Counterflow is an independent Codex thread panel. Lines float up from the bottom
 
 | Edition | What changes | Browser | Offline + plugin |
 | --- | --- | --- | --- |
-| **Tape** | A quiet scroll for reading, scans, edits and images. | [Play](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=en&edition=tape#stage) | [ZIP · 0.26 MiB](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.1/counterflow-tape.zip) |
-| **Zephyr** | Fields, drifting clouds and a butterfly. Includes alternate scenes and the gravity tool. | [Play](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=en&edition=zephyr#stage) | [ZIP · 4.31 MiB](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.1/counterflow-zephyr.zip) |
-| **Levity** | Everything in Zephyr, plus the white dragon and its floating star. | [Play](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=en&edition=levity#stage) | [ZIP · 7.20 MiB](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.1/counterflow-levity.zip) |
+| **Tape** | A quiet scroll for reading, scans, edits and images. | [Play](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=en&edition=tape#stage) | [ZIP · 0.26 MiB](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.2/counterflow-tape.zip) |
+| **Zephyr** | Fields, drifting clouds and a butterfly. Includes alternate scenes and the gravity tool. | [Play](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=en&edition=zephyr#stage) | [ZIP · 4.31 MiB](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.2/counterflow-zephyr.zip) |
+| **Levity** | Everything in Zephyr, plus the white dragon and its floating star. | [Play](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=en&edition=levity#stage) | [ZIP · 7.73 MiB](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.2/counterflow-levity.zip) |
 
-Unzip and open `preview.html`. No account, network or Python is required for offline playback. The included `INSTALL.md` covers registering the selected edition in Codex. The canvas controls and sample content are in Chinese. · [SHA-256](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.1/SHA256SUMS.txt)
+Unzip and open `preview.html`. No account, network or Python is required for offline playback. The included `INSTALL.md` covers registering the selected edition in Codex. The canvas controls and sample content are in Chinese. · [SHA-256](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.2/SHA256SUMS.txt)
 
 ## Light the lighthouse
 
@@ -43,14 +43,18 @@ Unzip and open `preview.html`. No account, network or Python is required for off
 
 One synthetic task, three simultaneous takes. Watch the star move to line two and highlight the change from `hour > 20` to `hour >= 18`. Compare the day and evening images. Captured in a browser at 30 fps on a controlled clock. This shows the performance, without measuring native frame rate. Chinese, English and Japanese captions are available.
 
-[Watch the comparison · 00:27](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=en#film)　 ·　 [MP4](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.1/counterflow.mp4)　 ·　 [WebVTT](site/subs/en.vtt)
+[Watch the comparison · 00:27](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=en#film)　 ·　 [MP4](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.2/counterflow.mp4)　 ·　 [WebVTT](site/subs/en.vtt)
+
+[**Levity in motion · 19 seconds**](https://zjj1280637679-ship-it.github.io/codex-counterflow/media/levity-motion.mp4)
+
+Levity blinks and stretches her wings over a nine-second idle loop. She points as she reads and casts as the edit lands. The film shows each gesture in full. The plugin plays local frames on cue, with separate holds and recoveries. You can switch the dragon off independently.
 
 ## Install Levity
 
 Development preview for Codex builds with plugins, MCP Apps and thread panels. Python 3.10+ must be on the desktop process PATH as `python`. Install Pillow in that same environment for image thumbnails.
 
 ```sh
-codex plugin marketplace add zjj1280637679-ship-it/codex-counterflow@v0.12.0-preview.1
+codex plugin marketplace add zjj1280637679-ship-it/codex-counterflow@v0.12.0-preview.2
 codex plugin add gpt-counterflow@counterflow
 ```
 

@@ -17,7 +17,7 @@ function clock(){
      if(!a._start){a._start=now;a.pause()}
      a.currentTime=now-a._start
    }
-   return {busy:tape.busy,pose:document.querySelector('.wd-player')?.dataset.pose}
+   return {busy:tape.busy,casting:document.querySelector('.wd-player')?.dataset.state==='cast' && document.querySelector('.wd-ray')?.hidden===false}
  }
 }
 async function film(){
@@ -46,7 +46,7 @@ async function film(){
    const {data}=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:94,optimizeForSpeed:true,captureBeyondViewport:true,clip:{x:0,y:0,width:1536,height:920,scale:1}})
    const bytes=Buffer.from(data,'base64')
    if(!out.stdin.write(bytes))await once(out.stdin,'drain')
-   if(!saved&&state[2].pose==='prayer-05'&&n>300){fs.writeFileSync(media+'compare.jpg',bytes);saved=true}
+   if(!saved&&state[2].casting&&phase==='06 / PATCH'&&progress>.56){fs.writeFileSync(media+'compare.jpg',bytes);saved=true}
    if(++n>1320)throw Error("too long")
    return state.some(r=>r.busy)
   }
@@ -62,6 +62,7 @@ async function film(){
    ranges.push({phase,start,end:n})
   }
   fs.writeFileSync(path.join(media,'cuts.json'),JSON.stringify(ranges))
+  if(!saved)throw Error('No visible cast in the patch sequence')
   if(errors.length)throw Error(errors.join(','))
  }finally{out.stdin.end();await b.close();console.log('encoder',await done)}
 }

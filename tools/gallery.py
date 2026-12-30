@@ -1,6 +1,8 @@
 """Pack the gallery for file:// use. Build the three editions first."""
 from pathlib import Path
+import hashlib
 import json
+import shutil
 import zipfile
 import urllib.parse
 
@@ -48,6 +50,13 @@ def main():
             item = zipfile.ZipInfo(file.relative_to(OUT).as_posix())
             item.external_attr = 0o100644 << 16
             z.writestr(item,file.read_bytes(),zipfile.ZIP_DEFLATED,7)
+    # Ship exactly the films used by the gallery, even on a build without a local recording.
+    films = [DIST/"counterflow.mp4", DIST/"levity-motion.mp4"]
+    for film in films:
+        shutil.copyfile(SITE/"media"/film.name, film)
+    assets = [DIST/f"counterflow-{key}.zip" for key in data] + [output, *films]
+    sums = [hashlib.sha256(file.read_bytes()).hexdigest()+"  "+file.name for file in assets]
+    (DIST/"SHA256SUMS.txt").write_bytes(("\n".join(sums)+"\n").encode())
     print(output.name, output.stat().st_size, "bytes")
 
 

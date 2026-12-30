@@ -8,7 +8,7 @@ Find the object you want to change, then run the check for that surface. The mar
 | Privacy and field selection | [capture.py](plugins/gpt-counterflow/runtime/capture.py), [worklog.py](plugins/gpt-counterflow/runtime/worklog.py) | A disabled event cannot fall back to a raw command. Test with artificial data only. |
 | Text layout, concurrent motion | [motion.js](src/renderer/motion.js), [scenes.js](src/renderer/scenes.js) | Unfinished edits must stay visible. Reading must still work with every pack off. |
 | Stage and packs | [registry.js](src/renderer/registry.js), [modules.js](src/renderer/modules.js), [packs.py](plugins/gpt-counterflow/runtime/packs.py) | Compare requested assets with mounted nodes in [stage.cjs](tests/stage.cjs). |
-| Actor tracking | [playback.js](src/renderer/playback.js), [white-dragon](plugins/gpt-counterflow/packs/white-dragon) | The actor follows projected geometry. Missing targets end the beam. Removing the actor leaves text intact. |
+| Actor tracking | [playback.js](src/renderer/playback.js), [white-dragon](plugins/gpt-counterflow/packs/white-dragon) | Include every pose in a track, including the reduced-motion still. The actor follows projected geometry. Missing targets end the beam. Removing the actor leaves text intact. |
 | UI and translations | [site](site), [captions](site/subs), [fixture](demo) | Check the three languages, narrow screens, playback chapters and download links. The plugin UI currently uses Chinese. |
 
 ## Inputs and boundaries
@@ -30,7 +30,7 @@ python -B tools/build.py
 python -B tests/release.py
 ```
 
-To package a fully offline copy of the gallery after building, use `python -B tools/gallery.py`. Open `dist/gallery/index.html` or distribute `dist/counterflow-gallery.zip`.
+To package a fully offline copy of the gallery after building, use `python -B tools/gallery.py`. Open `dist/gallery/index.html` or distribute `dist/counterflow-gallery.zip`. This step also copies both films into `dist/` and writes SHA-256 sums for all six downloads.
 
 The generated files are `runtime/panel.html`, `runtime/terminal.js`, the OPTIONS block of `runtime/selection_policy.py` and the full edition's `packs/enabled.json`. Other runtime files are sources. The full build writes three ZIPs, checksums and a static website under `dist/`. Each ZIP contains a local marketplace, one plugin configuration and preview.html. For a clean publication, use a fresh clone so dist contains no old files.
 

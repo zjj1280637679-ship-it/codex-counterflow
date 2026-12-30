@@ -66,7 +66,7 @@
     try{
       if(parent===window){tape.message('请在对话右侧打开逆流画布');close();return}
       if(!ready){
-        await rpc('ui/initialize',{protocolVersion:'2026-01-26',appInfo:{name:'counterflow_open',version:'0.12.0-preview.1'},appCapabilities:{}})
+        await rpc('ui/initialize',{protocolVersion:'2026-01-26',appInfo:{name:'counterflow_open',version:'0.12.0-preview.2'},appCapabilities:{}})
         if(stopped)return
         ready=true
         post({method:'ui/notifications/initialized',params:{}})

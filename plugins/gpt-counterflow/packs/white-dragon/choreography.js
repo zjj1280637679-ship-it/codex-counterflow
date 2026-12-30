@@ -28,9 +28,13 @@ function poseAt(q,now,still){
   const quiet=q.phase==='rest'
   const stay=phrase==='smile'?R.responseMs:phrase==='alert'?R.alertMs:R.holdMs
   const tail=now-lastSeen-stay
-  if(quiet&&still)return ['idle','idle-00']
+  if(quiet&&still)return ['idle',pose(tracks.still?'still':'blink',0)]
   if(quiet&&tail>=0&&phrase!=='idle'){
-    if(tail<R.retireMs&&phrase!=='smile'&&phrase!=='alert')return ['release',pose('release',tail/R.retireMs)]
+    if(tail<R.retireMs&&phrase!=='smile'&&phrase!=='alert'){
+      const track=ctx.config.returnTracks?.[phrase]||'release'
+      if(phrase==='wait'||phrase==='alert')return ['release',pose(track,Math.max(0,1-tail/R.retireMs))]
+      return ['release',pose(track,tail/R.retireMs)]
+    }
     phrase='idle';began=now;castAt=null
   }
   if(phrase==='idle')return ['idle',pose('blink',(now-began)%R.blinkMs/R.blinkSpanMs)]

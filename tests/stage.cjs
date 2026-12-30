@@ -21,6 +21,24 @@ async function main(){
       await page.goto(origin+'play/'+key+'.html?studio')
       if(spec.skin!=='none')await page.locator('.zp-butterfly').waitFor({state:'attached'})
       if(spec.packs.includes('white-dragon'))await page.waitForFunction(()=>document.querySelector('.wd-pose')?.naturalWidth)
+      if(spec.packs.includes('white-dragon')){
+        const actor=page.locator('.wd-player')
+        const pose=await actor.getAttribute('data-pose')
+        await page.waitForFunction(first=>document.querySelector('.wd-player')?.dataset.pose!==first,pose)
+        // A still pose must be decoded too, even if it never appears on the moving track.
+        await page.emulateMedia({reducedMotion:'reduce'})
+        await page.reload()
+        await page.waitForFunction(()=>document.querySelector('.wd-pose')?.naturalWidth)
+        const still=await actor.getAttribute('data-pose')
+        await page.waitForTimeout(400)
+        assert.ok(still)
+        assert.equal(await actor.getAttribute('data-pose'),still)
+        assert.equal(await page.locator('.wd-ray:not([hidden])').count(),0)
+        await page.emulateMedia({reducedMotion:'no-preference'})
+        assets.length=0
+        await page.reload()
+        await page.waitForFunction(()=>document.querySelector('.wd-pose')?.naturalWidth&&document.querySelector('.zp-butterfly'))
+      }
       const hot=await page.evaluate(()=>[...new Set([...document.querySelectorAll('[data-owner]')].map(e=>e.dataset.owner))])
       const expected=spec.packs.filter(k=>k===spec.skin||k==='white-dragon').sort()
       assert.deepEqual(hot.sort(),expected)

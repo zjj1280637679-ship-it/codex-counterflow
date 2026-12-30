@@ -1,7 +1,7 @@
 'use strict'
 const $ = s=>document.querySelector(s)
 const repo='https://github.com/zjj1280637679-ship-it/codex-counterflow'
-const tag='v0.12.0-preview.1'
+const tag='v0.12.0-preview.2'
 const editions=['Tape','Zephyr','Levity']
 const key=()=>editions[index].toLowerCase()
 const params=new URLSearchParams(location.search)
