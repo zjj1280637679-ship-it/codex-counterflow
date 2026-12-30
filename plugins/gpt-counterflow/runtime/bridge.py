@@ -61,7 +61,7 @@ def page(root=packs.ROOT,offline=False):
 def dispatch(method,p):
     if method=='initialize':
         return {'protocolVersion':p.get('protocolVersion','2025-11-25'),
-                'capabilities':{'tools':{},'resources':{}},'serverInfo':{'name':'gpt-counterflow','version':'0.12.0-preview.2'}}
+                'capabilities':{'tools':{},'resources':{}},'serverInfo':{'name':'gpt-counterflow','version':'0.12.0-preview.3'}}
     if method=='ping':return {}
     if method=='tools/list':return {'tools':TOOLS}
     if method=='resources/list':return {'resources':[VIEW]}

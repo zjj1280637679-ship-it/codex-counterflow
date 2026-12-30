@@ -1,7 +1,7 @@
 'use strict'
 const $ = s=>document.querySelector(s)
 const repo='https://github.com/zjj1280637679-ship-it/codex-counterflow'
-const tag='v0.12.0-preview.2'
+const tag='v0.12.0-preview.3'
 const editions=['Tape','Zephyr','Levity']
 const key=()=>editions[index].toLowerCase()
 const params=new URLSearchParams(location.search)
@@ -10,7 +10,7 @@ if(!Object.hasOwn(copyBook,language))language='en'
 let index=editions.findIndex(v=>v.toLowerCase()===params.get('edition'))
 if(index<0)index=2
 let sizes={}, stage=null
-const movie=$('#movie')
+const movie=$('#movie'), duet=$('#duet')
 const alphabet=()=>copyBook[language]
 // Only request the visible orientation, and keep the still if playback is unavailable.
 const ambient=$('#ambient'), motion=$('#motion'), splash=$('#top')
@@ -24,7 +24,7 @@ function motionLabel(){
 function syncScene(){
   const file='media/'+(narrow.matches?'portrait':'cover')+'.mp4'
   if(ambient.getAttribute('src')!==file)ambient.classList.remove('ready')
-  const play=visible && animate && !document.hidden && movie.paused
+  const play=visible && animate && !document.hidden && movie.paused && duet.paused
   splash.classList.toggle('moving',play)
   motionLabel()
   if(!play){ambient.pause();return}
@@ -74,6 +74,7 @@ function stop(){
 }
 function run(){
   movie.pause()
+  duet.pause()
   stop()
   const view=document.createElement('iframe')
   view.title='Counterflow / '+editions[index]
@@ -121,11 +122,63 @@ $('#start').onclick=event=>{
   }
 }
 $('#watch').onclick=()=>movie.play().catch(()=>{})
-movie.addEventListener('play',stop)
+movie.addEventListener('play',()=>{duet.pause();stop()})
+duet.addEventListener('play',()=>{movie.pause();stop();syncScene()})
+duet.addEventListener('pause',syncScene)
+// Store only the latest pending seek for each film. No video loads on page entry.
+const targets=new Map()
+const fetching=new Set()
+function applySeek(video){
+  if(!targets.has(video)||video.readyState<1||fetching.has(video))return
+  // Basic static servers can report a zero-length seekable range. Make a local
+  // copy only when the viewer explicitly seeks on such a server.
+  if(/^https?:/.test(video.currentSrc)&&video.seekable.length&&video.seekable.end(0)===0){
+    fetching.add(video)
+    fetch(video.currentSrc).then(response=>{
+      if(!response.ok)throw Error('Film unavailable')
+      return response.blob()
+    }).then(blob=>{
+      const resume=!video.paused
+      fetching.delete(video)
+      video.src=URL.createObjectURL(blob)
+      video.load()
+      if(resume)video.play().catch(()=>{})
+    }).catch(()=>{fetching.delete(video);targets.delete(video)})
+    return
+  }
+  video.currentTime=Math.min(targets.get(video),video.duration)
+  targets.delete(video)
+}
+for(const video of [movie,duet])video.addEventListener('loadedmetadata',()=>applySeek(video))
+function seek(video,seconds,play){
+  if(!play)video.pause()
+  targets.set(video,Math.max(0,seconds))
+  if(video.readyState>=1)applySeek(video)
+  else if(video.preload==='none'){
+    video.preload='auto'
+    video.load()
+  }
+  if(play)video.play().catch(()=>{})
+}
+// Seek to the middle of each exported frame so rounding never picks its neighbour.
+const fps=60
+for(const c of document.querySelectorAll('[data-frame]'))c.onclick=()=>{
+  seek(duet,(Number(c.dataset.frame)+.5)/fps,true)
+  if(matchMedia('(max-width:760px)').matches)duet.scrollIntoView({block:'center'})
+}
+function step(direction){
+  const current=targets.get(duet)??duet.currentTime
+  const last=Number.isFinite(duet.duration)?Math.round(duet.duration*fps)-1:Infinity
+  const frame=Math.max(0,Math.min(last,Math.floor(current*fps))+direction)
+  seek(duet,(Math.min(last,frame)+.5)/fps,false)
+}
+$('#prevFrame').onclick=()=>step(-1)
+$('#nextFrame').onclick=()=>step(1)
+$('#rate').onchange=()=>{
+  duet.defaultPlaybackRate=duet.playbackRate=Number($('#rate').value)
+}
 for(const c of document.querySelectorAll('[data-seek]'))c.onclick=()=>{
-  const jump=()=>{movie.currentTime=Number(c.dataset.seek)}
-  if(movie.readyState)jump();else movie.addEventListener('loadedmetadata',jump,{once:true})
-  movie.play().catch(()=>{})
+  seek(movie,Number(c.dataset.seek),true)
 }
 $('#copy').onclick=async()=>{
   try{

@@ -26,9 +26,9 @@
     "idleY": 0.48,
     "workHeight": 0.15,
     "workWidth": 0.216,
-    "sideInset": 0.57,
+    "sideInset": 0.66,
     "edgeInset": 0.62,
-    "homeY": 0.67,
+    "homeY": 0.43,
     "avoidRows": 0.82,
     "flipY": 0.42,
     "sourcePaddingPx": 9,
@@ -42,18 +42,33 @@
     ]
   },
   "travel": {
-    "still": 0.23,
-    "near": 1.5,
-    "middle": 3.5,
-    "followMs": 440,
-    "shrinkMs": 530,
-    "driftMs": 510,
-    "jumpMs": 560,
-    "warpMs": 460,
-    "jumpLift": 0.23,
+    "still": 0.59,
+    "near": 1.38,
+    "middle": 3.35,
+    "followMs": 290,
+    "shrinkMs": 1000,
+    "driftMs": 730,
+    "jumpMs": 930,
+    "warpMs": 900,
+    "jumpLift": 0.245,
     "jumpIn": 0.48,
-    "warpScale": 0.56,
-    "warpFade": 0.42
+    "warpScale": 0.27,
+    "warpFade": 0.32,
+    "confirmMs": 122,
+    "focusBand": 0.082,
+    "sideBand": 0.135,
+    "readStep": 0.87,
+    "anticipate": 0.193,
+    "landing": 0.743,
+    "load": 0.098,
+    "passBy": 0.089,
+    "bankDeg": 9.4,
+    "leadMs": 105,
+    "wingLag": 0.052,
+    "brakeDeg": 4.7,
+    "glideBow": 0.108,
+    "fold": 0.065,
+    "entryArc": 0.148
   },
   "rhythm": {
     "breathMs": 4600,
@@ -61,14 +76,26 @@
     "breathAngle": 0.92,
     "blinkMs": 9000,
     "blinkSpanMs": 9000,
-    "holdMs": 180,
-    "retireMs": 625,
+    "holdMs": 142,
+    "retireMs": 548,
     "responseMs": 740,
-    "chargeMs": 188,
-    "castMs": 375,
-    "pointMs": 1050,
+    "chargeMs": 174,
+    "castMs": 335,
+    "pointMs": 1280,
     "alertMs": 370,
-    "reactionMs": 115
+    "reactionMs": 115,
+    "peekPart": 0.19,
+    "peekMs": 420,
+    "listenMs": 1520,
+    "listenDepth": 0.16,
+    "recoil": 0.076,
+    "recoilMs": 450,
+    "windup": 0.045,
+    "handBankDeg": 3.6,
+    "tailLead": 0.78,
+    "throwPart": 0.43,
+    "sustainMs": 1240,
+    "takeUpMs": 135
   },
   "star": {
     "left": 0.537,
@@ -84,7 +111,12 @@
       "del",
       "write",
       "compare"
-    ]
+    ],
+    "glance": 0.137,
+    "glanceMs": 200,
+    "springMs": 92,
+    "elastic": 0.155,
+    "relax": 0.5
   },
   "palette": {
     "idle": [
@@ -203,7 +235,12 @@
     ]
   },
   "tracks": {
-    "still": [[0, "idle-00"]],
+    "still": [
+      [
+        0,
+        "v-idle-0"
+      ]
+    ],
     "blink": [
       [
         0,
@@ -924,6 +961,274 @@
       [
         0.97561,
         "v-read-118"
+      ]
+    ],
+    "sustain": [
+      [
+        0,
+        "v-cast-54"
+      ],
+      [
+        0.16667,
+        "v-cast-57"
+      ],
+      [
+        0.33333,
+        "v-cast-60"
+      ],
+      [
+        0.5,
+        "v-cast-63"
+      ],
+      [
+        0.66667,
+        "v-cast-66"
+      ],
+      [
+        0.83333,
+        "v-cast-69"
+      ]
+    ],
+    "flight": [
+      [
+        0.0,
+        "v-idle-92"
+      ],
+      [
+        0.033778,
+        "v-idle-96"
+      ],
+      [
+        0.067556,
+        "v-idle-100"
+      ],
+      [
+        0.101333,
+        "v-idle-104"
+      ],
+      [
+        0.126667,
+        "v-idle-107"
+      ],
+      [
+        0.135111,
+        "v-idle-108"
+      ],
+      [
+        0.152,
+        "v-idle-110"
+      ],
+      [
+        0.159545,
+        "v-idle-111"
+      ],
+      [
+        0.167091,
+        "v-idle-112"
+      ],
+      [
+        0.174636,
+        "v-idle-113"
+      ],
+      [
+        0.182182,
+        "v-idle-114"
+      ],
+      [
+        0.189727,
+        "v-idle-115"
+      ],
+      [
+        0.197273,
+        "v-idle-116"
+      ],
+      [
+        0.204818,
+        "v-idle-117"
+      ],
+      [
+        0.212364,
+        "v-idle-118"
+      ],
+      [
+        0.219909,
+        "v-idle-119"
+      ],
+      [
+        0.227455,
+        "v-idle-120"
+      ],
+      [
+        0.235,
+        "v-idle-121"
+      ],
+      [
+        0.255,
+        "v-idle-123"
+      ],
+      [
+        0.265,
+        "v-idle-124"
+      ],
+      [
+        0.275,
+        "v-idle-125"
+      ],
+      [
+        0.285,
+        "v-idle-126"
+      ],
+      [
+        0.295,
+        "v-idle-127"
+      ],
+      [
+        0.315,
+        "v-idle-129"
+      ],
+      [
+        0.325,
+        "v-idle-130"
+      ],
+      [
+        0.345,
+        "v-idle-132"
+      ],
+      [
+        0.3574,
+        "v-idle-133"
+      ],
+      [
+        0.3822,
+        "v-idle-135"
+      ],
+      [
+        0.3946,
+        "v-idle-136"
+      ],
+      [
+        0.4194,
+        "v-idle-138"
+      ],
+      [
+        0.4318,
+        "v-idle-139"
+      ],
+      [
+        0.4566,
+        "v-idle-141"
+      ],
+      [
+        0.469,
+        "v-idle-142"
+      ],
+      [
+        0.485778,
+        "v-idle-143"
+      ],
+      [
+        0.502556,
+        "v-idle-144"
+      ],
+      [
+        0.519333,
+        "v-idle-145"
+      ],
+      [
+        0.536111,
+        "v-idle-146"
+      ],
+      [
+        0.552889,
+        "v-idle-147"
+      ],
+      [
+        0.569667,
+        "v-idle-148"
+      ],
+      [
+        0.603222,
+        "v-idle-150"
+      ],
+      [
+        0.62,
+        "v-idle-151"
+      ],
+      [
+        0.631667,
+        "v-idle-152"
+      ],
+      [
+        0.643333,
+        "v-idle-153"
+      ],
+      [
+        0.655,
+        "v-idle-154"
+      ],
+      [
+        0.666667,
+        "v-idle-155"
+      ],
+      [
+        0.69,
+        "v-idle-157"
+      ],
+      [
+        0.701667,
+        "v-idle-158"
+      ],
+      [
+        0.713333,
+        "v-idle-159"
+      ],
+      [
+        0.725,
+        "v-idle-160"
+      ],
+      [
+        0.748333,
+        "v-idle-162"
+      ],
+      [
+        0.76,
+        "v-idle-163"
+      ],
+      [
+        0.77375,
+        "v-idle-164"
+      ],
+      [
+        0.80125,
+        "v-idle-166"
+      ],
+      [
+        0.82875,
+        "v-idle-168"
+      ],
+      [
+        0.85625,
+        "v-idle-170"
+      ],
+      [
+        0.89,
+        "v-idle-173"
+      ],
+      [
+        0.92,
+        "v-idle-176"
+      ],
+      [
+        0.94,
+        "v-idle-178"
+      ],
+      [
+        0.97,
+        "v-idle-181"
+      ],
+      [
+        1.0,
+        "v-idle-184"
       ]
     ]
   },

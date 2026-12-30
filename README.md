@@ -6,7 +6,7 @@
 
 **在对话旁，看见代码、图像和一只循着光标飞行的白龙。**
 
-[在线试玩](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=zh#stage)　 ·　 [观看三版同屏](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=zh#film)　 ·　 [预览版下载](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/tag/v0.12.0-preview.2)
+[在线试玩](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=zh#stage)　 ·　 [白龙飞行对照](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=zh#flight)　 ·　 [观看三版同屏](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=zh#film)　 ·　 [预览版下载](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/tag/v0.12.0-preview.3)
 
 <a href="https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=zh#stage">
   <picture>
@@ -15,7 +15,7 @@
   </picture>
 </a>
 
-[离线图文站 · 含三版试玩和字幕视频](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.2/counterflow-gallery.zip)  ·  **index.html**
+[离线图文站 · 含三版试玩和字幕视频](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.3/counterflow-gallery.zip)  ·  **index.html**
 
 </div>
 
@@ -31,11 +31,21 @@ Counterflow 是一个由社区独立开发的 Codex 侧栏插件。新行从底�
 
 | 版本 | 同一引擎上的区别 | 浏览器 | 离线与安装包 |
 | --- | --- | --- | --- |
-| **Tape** | 纯纸带。文本、扫描、改写、图片，无附加场景。 | [试玩](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=zh&edition=tape#stage) | [ZIP · 0.26 MiB](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.2/counterflow-tape.zip) |
-| **Zephyr** | 长风。麦浪、云影和蝶翼。可切换雾岭与云帆麦浪，附力场工具。 | [试玩](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=zh&edition=zephyr#stage) | [ZIP · 4.31 MiB](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.2/counterflow-zephyr.zip) |
-| **Levity** | 白龙。包含长风版，另加跟随目标移动的白龙和浮游星。 | [试玩](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=zh&edition=levity#stage) | [ZIP · 7.73 MiB](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.2/counterflow-levity.zip) |
+| **Tape** | 纯纸带。文本、扫描、改写、图片，无附加场景。 | [试玩](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=zh&edition=tape#stage) | [ZIP · 0.26 MiB](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.3/counterflow-tape.zip) |
+| **Zephyr** | 长风。麦浪、云影和蝶翼。可切换雾岭与云帆麦浪，附力场工具。 | [试玩](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=zh&edition=zephyr#stage) | [ZIP · 4.31 MiB](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.3/counterflow-zephyr.zip) |
+| **Levity** | 包含长风版。浮游星对准字符，白龙独立慢飞、跳跃和传送。 | [试玩](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=zh&edition=levity#stage) | [ZIP · 7.77 MiB](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.3/counterflow-levity.zip) |
 
-解压后打开 `preview.html`。离线版无需账号、网络或 Python。压缩包内的 `INSTALL.md` 说明了如何把对应版本接入 Codex。 · [SHA-256](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.2/SHA256SUMS.txt)
+解压后打开 `preview.html`。离线版无需账号、网络或 Python。压缩包内的 `INSTALL.md` 说明了如何把对应版本接入 Codex。 · [SHA-256](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.3/SHA256SUMS.txt)
+
+## 浮游星先走，白龙随后起飞
+
+左边是预览版 2，右边是预览版 3。两边收到同一组信号。看右边的白龙先压低重心，再展翼跃起。换文件时，星星照常跟随光标，白龙等正文开始阅读才移动。
+
+[![白龙先收身再展翼，两版并排播放](docs/flight.gif)](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=zh#flight)
+
+[慢放与逐帧查看](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=zh#flight)　 ·　 [MP4 · 60 fps](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.3/levity-flight.mp4)　 ·　 [21 项审片记录](docs/flight.md)
+
+约 17.3 秒处是定点跳跃。两版的横向弧宽都约为 46 个 CSS 像素。左边在整段跳跃中用了一个姿势，右边用了 44 个。影片以受控时钟导出，无法用来估算本机实时帧率。
 
 ## 点亮灯塔 · 从手记到测试
 
@@ -43,7 +53,7 @@ Counterflow 是一个由社区独立开发的 Codex 侧栏插件。新行从底�
 
 三版运行同一个虚构任务。浮游星移向第二行，标出代码把开灯条件从 `hour > 20` 改为 `hour >= 18` 的位置，随后画布展示白天与黄昏的图片。视频由浏览器按 30 fps 受控时钟录制，提供中、英、日字幕。它展示演出效果，未测量原生面板帧率。
 
-[观看三版同屏 · 00:27](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=zh#film)　 ·　 [MP4](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.2/counterflow.mp4)　 ·　 [WebVTT](site/subs/zh.vtt)
+[观看三版同屏 · 00:27](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=zh#film)　 ·　 [MP4](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.3/counterflow.mp4)　 ·　 [WebVTT](site/subs/zh.vtt)
 
 [**白龙的三段动作 · 19 秒**](https://zjj1280637679-ship-it.github.io/codex-counterflow/media/levity-motion.mp4)
 
@@ -54,7 +64,7 @@ Counterflow 是一个由社区独立开发的 Codex 侧栏插件。新行从底�
 这是开发预览版。需要支持对话侧栏、插件和 MCP 应用的 Codex，以及能用 `python` 启动的 Python 3.10 以上环境。缩略图需在同一环境安装 Pillow。
 
 ```sh
-codex plugin marketplace add zjj1280637679-ship-it/codex-counterflow@v0.12.0-preview.2
+codex plugin marketplace add zjj1280637679-ship-it/codex-counterflow@v0.12.0-preview.3
 codex plugin add gpt-counterflow@counterflow
 ```
 

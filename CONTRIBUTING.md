@@ -30,7 +30,7 @@ python -B tools/build.py
 python -B tests/release.py
 ```
 
-To package a fully offline copy of the gallery after building, use `python -B tools/gallery.py`. Open `dist/gallery/index.html` or distribute `dist/counterflow-gallery.zip`. This step also copies both films into `dist/` and writes SHA-256 sums for all six downloads.
+To package a fully offline copy of the gallery after building, use `python -B tools/gallery.py`. Open `dist/gallery/index.html` or distribute `dist/counterflow-gallery.zip`. This step also copies the three films into `dist/` and writes SHA-256 sums for all seven downloads.
 
 The generated files are `runtime/panel.html`, `runtime/terminal.js`, the OPTIONS block of `runtime/selection_policy.py` and the full edition's `packs/enabled.json`. Other runtime files are sources. The full build writes three ZIPs, checksums and a static website under `dist/`. Each ZIP contains a local marketplace, one plugin configuration and preview.html. For a clean publication, use a fresh clone so dist contains no old files.
 
@@ -45,9 +45,12 @@ The optional Codex test installs and removes each edition inside a separate temp
 
 ```sh
 node tests/stage.cjs http://127.0.0.1:8000/
+node tests/flight.cjs
 ```
 
-The comparison film can be re-rendered with Playwright, Chrome and FFmpeg via `node tools/film.cjs http://127.0.0.1:8000/`. It writes to dist. Its frame clock is synthetic. If you change the timing, update the subtitle cues and video chapters before publishing. For chapter seeking, use a static server supporting byte ranges.
+The [flight study](docs/flight.md) uses fixed targets. Its Node test exercises the actor script without loading a session, including a moving file header, a lead from the star, an arc and a recovery. The exact pose counts describe this recording. The test allows different pose counts and checks the movement itself.
+
+The three-edition comparison film can be re-rendered with Playwright, Chrome and FFmpeg via `node tools/film.cjs http://127.0.0.1:8000/`. It writes to dist. Its frame clock is synthetic. If you change the timing, update the subtitle cues and video chapters before publishing. For chapter seeking, use a static server supporting byte ranges.
 
 For an issue, include the edition, client version, active pack names and a minimal synthetic example. Keep real session logs, screenshots of other conversations, personal paths and credentials private.
 

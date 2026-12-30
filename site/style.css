@@ -35,3 +35,17 @@ header a:hover,.textlink:hover,footer a:hover,.bar a:hover,.watch:hover{color:va
 #boot[hidden]{display:none}
 
 #film .textlink{margin:24px auto 0;justify-content:center;text-align:center;color:var(--gold)}#film .textlink:hover{text-decoration:underline}
+#flight{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:6%;align-items:center}
+#flight h2{font-size:clamp(34px,3.55vw,56px);text-wrap:balance}
+#duet{display:block;width:100%;height:auto;aspect-ratio:1184/1120;background:#09111f;border:1px solid var(--line);border-radius:14px}
+.flight-cuts{display:grid;grid-template-columns:1fr 1fr;margin:28px 0 8px;gap:0 20px}
+.flight-cuts button{display:flex;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line);text-align:left}
+.flight-cuts small,#flight .textlink small{font:13px var(--mono);color:var(--dim)}
+.flight-cuts button:hover,.flight-cuts small,.flight-transport button:hover,#flight .textlink{color:var(--gold)}
+#flight .textlink{margin:22px 0 0;gap:10px;width:fit-content;flex-wrap:wrap}
+.flight-transport,.flight-transport label{display:flex;align-items:center;justify-content:space-between;font-size:14px;gap:8px}
+.flight-transport{padding-top:8px;color:var(--muted)}
+.flight-transport button{padding:12px 4px}
+.flight-transport select{background:var(--navy);border:1px solid var(--line);border-radius:6px;color:var(--gold);padding:5px}
+@media(max-width:990px){.flight-transport label{font-size:0;gap:0}.flight-transport select{font-size:14px}.flight-cuts{gap:0 12px}.flight-cuts button{gap:8px;font-size:14px}}
+@media(max-width:760px){#flight{grid-template-columns:minmax(0,1fr);gap:24px}.flight-cuts{margin-top:16px}.flight-transport{gap:4px;font-size:13px}.flight-transport button{padding-inline:0}.flight-transport select{padding:4px}}

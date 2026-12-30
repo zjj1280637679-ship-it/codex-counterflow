@@ -6,7 +6,7 @@
 
 **コードの変化を追って、小さな白い竜が飛ぶ。**
 
-[ブラウザで試す](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=ja#stage)　 ·　 [3 版の比較動画](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=ja#film)　 ·　 [プレビュー版を入手](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/tag/v0.12.0-preview.2)
+[ブラウザで試す](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=ja#stage)　 ·　 [飛行の比較](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=ja#flight)　 ·　 [3 版の比較動画](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=ja#film)　 ·　 [プレビュー版を入手](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/tag/v0.12.0-preview.3)
 
 <a href="https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=ja#stage">
   <picture>
@@ -15,7 +15,7 @@
   </picture>
 </a>
 
-[オフライン展示 · 3 版のデモと字幕動画](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.2/counterflow-gallery.zip)  ·  **index.html**
+[オフライン展示 · 3 版のデモと字幕動画](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.3/counterflow-gallery.zip)  ·  **index.html**
 
 </div>
 
@@ -31,11 +31,21 @@ Counterflow はコミュニティが独自に開発した Codex 用の会話パ�
 
 | 版 | 特徴 | ブラウザ | オフライン・プラグイン |
 | --- | --- | --- | --- |
-| **Tape** | 読み取り、編集、画像に集中できるシンプルな巻物。 | [試す](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=ja&edition=tape#stage) | [ZIP · 0.26 MiB](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.2/counterflow-tape.zip) |
-| **Zephyr** | 麦畑と雲、蝶の動き。別の背景と重力ツールも収録。 | [試す](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=ja&edition=zephyr#stage) | [ZIP · 4.31 MiB](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.2/counterflow-zephyr.zip) |
-| **Levity** | Zephyr に加え、白い竜と星が編集中の行を追います。 | [試す](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=ja&edition=levity#stage) | [ZIP · 7.73 MiB](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.2/counterflow-levity.zip) |
+| **Tape** | 読み取り、編集、画像に集中できるシンプルな巻物。 | [試す](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=ja&edition=tape#stage) | [ZIP · 0.26 MiB](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.3/counterflow-tape.zip) |
+| **Zephyr** | 麦畑と雲、蝶の動き。別の背景と重力ツールも収録。 | [試す](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=ja&edition=zephyr#stage) | [ZIP · 4.31 MiB](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.3/counterflow-zephyr.zip) |
+| **Levity** | Zephyr に白竜を追加。星がカーソルを追い、白竜は滑空・跳躍・転移で移動します。 | [試す](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=ja&edition=levity#stage) | [ZIP · 7.77 MiB](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.3/counterflow-levity.zip) |
 
-ZIP を展開して `preview.html` を開きます。オフライン再生にアカウントや Python は不要です。各版の導入方法は同梱の `INSTALL.md` にあります。画面内の操作とサンプルは中国語です。 · [SHA-256](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.2/SHA256SUMS.txt)
+ZIP を展開して `preview.html` を開きます。オフライン再生にアカウントや Python は不要です。各版の導入方法は同梱の `INSTALL.md` にあります。画面内の操作とサンプルは中国語です。 · [SHA-256](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.3/SHA256SUMS.txt)
+
+## 星が先に動き、白竜が飛び立つ
+
+左はプレビュー版 2、右はプレビュー版 3 です。左右に同じ合図を送りました。右の白竜は身を沈めてから翼を広げます。ファイルが切り替わると、星はカーソルを追い、白竜は本文を読み始めるまで待ちます。
+
+[![飛び立つ直前に身を沈めて翼を広げる白竜の比較](docs/flight.gif)](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=ja#flight)
+
+[スロー再生とコマ送り](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=ja#flight)　 ·　 [MP4 · 60 fps](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.3/levity-flight.mp4)　 ·　 [21 項目の観察記録](docs/flight.md)
+
+17.3 秒付近で固定目標へのジャンプを見比べられます。弧の横幅はどちらも約 46 CSS ピクセルです。左は同じポーズのまま、右は 44 のポーズを使って飛びます。一定の時間刻みで書き出した映像のため、実機のフレームレートは測定できません。
 
 ## 灯台に明かりを
 
@@ -43,7 +53,7 @@ ZIP を展開して `preview.html` を開きます。オフライン再生にア
 
 三つの画面で同じ架空のタスクを再生します。星が 2 行目を指し、点灯条件が `hour > 20` から `hour >= 18` に変わります。その後、昼と夕方の絵を比較します。ブラウザ上で時刻を制御して 30 fps で収録しました。実機の描画速度は測定していません。日本語、英語、中国語の字幕付きです。
 
-[3 版の比較動画 · 00:27](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=ja#film)　 ·　 [MP4](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.2/counterflow.mp4)　 ·　 [WebVTT](site/subs/ja.vtt)
+[3 版の比較動画 · 00:27](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=ja#film)　 ·　 [MP4](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.3/counterflow.mp4)　 ·　 [WebVTT](site/subs/ja.vtt)
 
 [**白竜の三つのしぐさ · 19 秒**](https://zjj1280637679-ship-it.github.io/codex-counterflow/media/levity-motion.mp4)
 
@@ -54,7 +64,7 @@ ZIP を展開して `preview.html` を開きます。オフライン再生にア
 開発プレビュー版です。プラグイン、MCP Apps、会話パネル対応の Codex と、`python` で起動する Python 3.10 以上が必要です。サムネイル表示には同じ環境に Pillow を導入します。
 
 ```sh
-codex plugin marketplace add zjj1280637679-ship-it/codex-counterflow@v0.12.0-preview.2
+codex plugin marketplace add zjj1280637679-ship-it/codex-counterflow@v0.12.0-preview.3
 codex plugin add gpt-counterflow@counterflow
 ```
 

@@ -1,6 +1,6 @@
 {
   "name": "gpt-counterflow",
-  "version": "0.12.0-preview.2",
+  "version": "0.12.0-preview.3",
   "description": "A local, thread-scoped working canvas for Codex. 逆流画布 · 代码、文档与图片。",
   "author": {
     "name": "zjj1280637679-ship-it"

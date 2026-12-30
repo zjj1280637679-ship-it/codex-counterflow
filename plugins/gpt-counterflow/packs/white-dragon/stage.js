@@ -11,7 +11,7 @@ const make=(name,parent)=>{
 // served from the far side of the satellite orbit.
 const ray=make('ray'),player=make('player'),core=make('core'),hit=make('hit')
 const cradle=make('cradle',player)
-make('halo',cradle);make('arc',cradle)
+const halo=make('halo',cradle);make('arc',cradle)
 make('aura',core);make('orbit',core);make('gem',core)
 player.style.setProperty('--breath',R.breathMs+'ms')
 player.style.setProperty('--bob',R.breathHeight+'em')
@@ -47,19 +47,10 @@ function focusLight(body,now,stage){
   ray.hidden=!satellite||!beam
   if(!satellite)return
   const {x,y,d}=body
-  let ox=x-d*S.left,oy=y-d*S.up
-  // Test the segment against a protective circle. Shift only the emitter.
-  if(beam){
-    const vx=q.x-ox,vy=q.y-oy
-    const u=clamp(((x-ox)*vx+(y-oy)*vy)/(vx*vx+vy*vy||1))
-    if(Math.hypot(ox+vx*u-x,oy+vy*u-y)<S.clearance*d){
-      const theta=Math.atan2(q.y-y,q.x-x)
-      ox=x+Math.cos(theta)*S.left*d;oy=y+Math.sin(theta)*S.left*d
-    }
-  }
+  const {ox,oy}=emitter(body,now,beam)
   const angle=q.row?Math.atan2(q.y-oy,q.x-ox):0
-  const expansion=stage==='charge'?ramp(0,R.chargeMs,now-began):stage==='cast'?1:0
-  const swell=mix(S.idleScale,1,q.row?ramp(0,R.reactionMs,now-began):0)
+  const expansion=stage==='charge'?ramp(0,R.chargeMs,now-began):stage==='cast'?1-ramp(0,R.reactionMs,now-castAt)*S.relax:0
+  const swell=mix(S.idleScale,1,aiming.expansion)*Math.exp(body.energy*S.elastic)
   size(core,d*S.diameter)
   core.style.setProperty('--heading',angle+'rad')
   move(core,ox,oy,swell*(1+expansion*S.hitSize))
@@ -78,7 +69,8 @@ function paint(){
   const now=performance.now()
   const body=travel(q,view,now,reset)
   reset=false
-  const [stage,key]=poseAt(q,now,view.reduced)
+  const [stage,key]=poseAt(q,now,view.reduced,body)
+  if(!view.reduced)accent(body,now,stage)
   if(key!==poseId){
     frames.get(poseId)?.remove()
     cradle.append(frames.get(key));poseId=key
@@ -87,12 +79,14 @@ function paint(){
   player.hidden=false
   size(player,body.d)
   player.style.opacity=String(body.opacity)
-  move(player,body.x,body.y,body.scale)
+  player.style.transform='translate3d('+body.x+'px,'+body.y+'px,0) scale('+body.scale+') rotate('+body.roll+'deg)'
+  const stretch=Math.exp(M.fold*body.energy)
+  halo.style.scale=(1/stretch)+' '+stretch
+  tag(player,'beat',body.beat)
   tag(player,'state',stage);tag(player,'cue',q.mode);tag(player,'phase',q.phase)
   tag(player,'row',q.row);tag(player,'travel',body.kind)
   focusLight(body,now,stage)
-  // The tape drives all active work. Only movement tails, recovery and a brief
-  // blink need a local JS frame. Breathing and idle glints stay on CSS clocks.
+  // Keep independent time during flight and recovery. The tape alone drives live contact.
   if(view.reduced||request||wake)return
   if(q.phase!=='rest')return
   if(!trip&&stage==='idle'&&(now-began)%R.blinkMs>=R.blinkSpanMs){

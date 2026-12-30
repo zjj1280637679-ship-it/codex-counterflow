@@ -51,7 +51,7 @@ def main():
             item.external_attr = 0o100644 << 16
             z.writestr(item,file.read_bytes(),zipfile.ZIP_DEFLATED,7)
     # Ship exactly the films used by the gallery, even on a build without a local recording.
-    films = [DIST/"counterflow.mp4", DIST/"levity-motion.mp4"]
+    films = [DIST/"counterflow.mp4", DIST/"levity-motion.mp4", DIST/"levity-flight.mp4"]
     for film in films:
         shutil.copyfile(SITE/"media"/film.name, film)
     assets = [DIST/f"counterflow-{key}.zip" for key in data] + [output, *films]
