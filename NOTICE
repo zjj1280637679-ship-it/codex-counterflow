@@ -1,0 +1,37 @@
+Counterflow · 逆流画布
+Copyright 2026 zjj1280637679-ship-it
+https://github.com/zjj1280637679-ship-it/codex-counterflow
+
+This independent community project adapts the author's earlier live-canvas
+work for a Codex thread panel. The public preview adds a portable launcher,
+packaged presets, local field preferences, synthetic demonstrations, and
+a project website. The full upstream attribution follows for provenance.
+The Gemini materials, third-party character sprites and logo described
+in that upstream notice are not included in this distribution.
+
+The Levity frames and field scenes are project art made with the author's
+own character reference and AI-assisted imagery. The lighthouse task,
+fixture images and screen recordings are produced for this demonstration.
+Product names identify compatible software. No endorsement is implied.
+
+--- Upstream notice ---
+
+Antigravity Live Canvas
+Copyright 2026 zjj1280637679-ship-it
+
+This product includes software developed by zjj1280637679-ship-it
+(https://github.com/zjj1280637679-ship-it/antigravity-live-canvas).
+
+The bundled zero-coupling extension `extensions/pet-stage-fx` draws
+conceptual inspiration from the author's original `codespider-studio`
+character concepts and renders all 7 avatars purely procedurally via
+HTML5 Canvas 2D with no third-party visual assets.
+
+The standalone asset archive under `materials/gemini-refined-module/`,
+the Gemini Neon sprites under `extensions/pet-stage-fx/assets/gemini-neon/`,
+and the cartoon plugin icon `assets/logo.png` contain visual character
+reference frames and derivative fan-art sprites attributed to
+"THE STAR / THE TWIN / THE CAT" (ZipZipPipe et al.) under CC BY-NC-SA 4.0
+(non-commercial reference use). See
+`materials/gemini-refined-module/ATTRIBUTION.md` and
+`extensions/pet-stage-fx/assets/gemini-neon/ATTRIBUTION.md` for full details.

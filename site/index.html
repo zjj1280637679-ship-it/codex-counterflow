@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1422">
+<meta name="description" content="Counterflow · 逆流画布. Watch the work of a Codex thread in a living scroll. Play three editions in your browser.">
+<meta property="og:title" content="Counterflow · 逆流画布">
+<meta property="og:image" content="https://zjj1280637679-ship-it.github.io/codex-counterflow/media/cover.jpg">
+<meta property="og:type" content="website">
+<title>Counterflow · 逆流画布</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+<symbol id="away" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="git" viewBox="0 0 24 24"><path d="M8 21c-4 1-4-2-6-3m13 4v-4c0-1-.1-1.7-.6-2.2 4.2-.5 6.6-2.6 6.6-6.6 0-1.8-.6-3-1.7-4.1.2-.6.4-2-.1-3.5-1.5 0-3 1.1-4 1.7a13.5 13.5 0 0 0-6.4 0C8 2.8 6 1.6 4.8 1.6c-.6 1.7-.3 3-.1 3.5A5.5 5.5 0 0 0 3 9.2c0 4 2.5 6.1 6.7 6.6C9 16.5 9 17.2 9 18v4"/></symbol>
+</svg>
+<div class="splash" id="top">
+  <picture><source media="(max-width:700px)" srcset="media/portrait.jpg"><img class="sky" src="media/cover.jpg" fetchpriority="high" alt=""></picture>
+  <div class="starlight" aria-hidden="true"></div>
+  <header class="wrap">
+    <a href="#top" class="logo"><img src="mark.svg" alt="" width="36" height="36">Counterflow</a>
+    <nav><a href="#stage" data-t="navPlay"></a><a href="#film" data-t="navFilm"></a><a href="#install" data-t="navStart"></a></nav>
+    <div class="actions"><label class="lang"><svg><use href="#globe"/></svg><select id="language" aria-label="Language · 语言 · 言語"><option value="zh">中文</option><option value="en">EN</option><option value="ja">日本語</option></select></label>
+    <a href="https://github.com/zjj1280637679-ship-it/codex-counterflow" class="git" aria-label="GitHub"><svg><use href="#git"/></svg><span>GitHub</span></a></div>
+  </header>
+  <div class="hero wrap">
+    <div class="intro">
+      <div class="eyebrow gold"><span class="star">✦</span> CODEX &nbsp; / &nbsp; CANVAS PLUGIN</div>
+      <h1 data-t="name"></h1>
+      <p class="tagline" data-t="tagline"></p>
+      <p class="about" data-t="about"></p>
+      <div class="buttons"><a class="btn primary" href="#stage" id="start"><span data-t="play"></span><svg><use href="#right"/></svg></a>
+      <a href="#film" id="watch" class="watch"><i><svg><use href="#play"/></svg></i><span data-t="watch"></span><small>00:27</small></a></div>
+    </div>
+  </div>
+  <div class="hero-foot wrap"><small>v0.12.0 <b>·</b> PUBLIC PREVIEW</small><small>LEVITY <span>✧</span> ZEPHYR</small></div>
+</div>
+<main>
+<section id="stage" class="wrap section">
+  <div class="choose">
+    <div class="eyebrow gold">01 &nbsp; / &nbsp; PLAYGROUND</div>
+    <h2 data-t="choose"></h2>
+    <p class="desc" data-t="same"></p>
+    <div class="profiles" role="group" aria-label="Editions"></div>
+    <a class="btn primary" id="download" href="https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/tag/v0.12.0-preview.1"><svg><use href="#down"/></svg><span></span><small></small></a>
+    <a class="textlink" href="#install"><span data-t="how"></span><svg><use href="#right"/></svg></a>
+  </div>
+  <div class="cabinet">
+    <div class="glass">
+      <div class="bar"><small><span id="dot"></span><span id="status"></span></small><strong id="version"></strong>
+        <a id="expand" target="_blank" rel="noopener"><span data-t="newWindow"></span><svg><use href="#away"/></svg></a></div>
+      <div class="screen" id="screen"><button id="boot"><img id="poster" src="media/levity.jpg" alt="" loading="lazy"><span><svg><use href="#play"/></svg><span data-t="run"></span></span></button></div>
+    </div>
+    <div class="notice"><span>✧</span><p data-t="hint"></p></div>
+  </div>
+</section>
+<div class="cinema">
+<section id="film" class="wrap section">
+  <div class="eyebrow gold">02 &nbsp; / &nbsp; THE LIGHTHOUSE</div>
+  <h2 data-t="film"></h2>
+  <p class="desc" data-t="filmText"></p>
+  <video id="movie" playsinline controls preload="none" poster="media/compare.jpg" width="1536" height="920">
+    <source src="media/counterflow.mp4" type="video/mp4">
+    <track kind="captions" src="subs/zh.vtt" srclang="zh" label="中文">
+    <track kind="captions" src="subs/en.vtt" srclang="en" label="English">
+    <track kind="captions" src="subs/ja.vtt" srclang="ja" label="日本語">
+  </video>
+  <div class="chapters"><button data-seek="1.6"><small>00:02</small><span data-t="ch0"></span></button><button data-seek="5.6"><small>00:06</small><span data-t="ch1"></span></button><button data-seek="13.77"><small>00:14</small><span data-t="ch2"></span></button><button data-seek="19.77"><small>00:20</small><span data-t="ch3"></span></button></div>
+</section>
+</div>
+<section class="wrap section modular">
+  <div class="field"><img loading="lazy" width="900" height="1024" src="media/field.jpg" alt=""><small>03 &nbsp; / &nbsp; ZEPHYR &nbsp; ✦ &nbsp; DAY</small></div>
+  <div class="system">
+    <div class="eyebrow gold">03 &nbsp; / &nbsp; ACTIVE PACKS</div>
+    <h2 data-t="system"></h2><p class="desc" data-t="mechanism"></p>
+    <div class="rack"><div><span data-t="core"></span><strong>Tape</strong></div><div><span data-t="scene"></span><strong>Mist</strong><strong>Horizon</strong><strong class="on">Zephyr</strong></div><div><span data-t="actor"></span><strong class="on">Levity</strong></div><div><span data-t="tool"></span><strong>Gravity</strong></div></div>
+    <p class="fine" data-t="footnote"></p>
+  </div>
+</section>
+<section class="wrap section setup" id="install">
+  <div><div class="eyebrow gold">04 &nbsp; / &nbsp; QUICK START</div><h2 data-t="setup"></h2><p class="desc" data-t="offline"></p>
+  <a class="textlink" href="https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/tag/v0.12.0-preview.1"><span data-t="releases"></span><svg><use href="#away"/></svg></a></div>
+  <div><h3 data-t="native"></h3><p class="desc" data-t="command"></p>
+  <div class="code"><button id="copy" type="button" data-t="copy"></button><pre><code id="cmd">codex plugin marketplace add zjj1280637679-ship-it/codex-counterflow@v0.12.0-preview.1
+codex plugin add gpt-counterflow@counterflow</code></pre></div>
+  <p class="fine" data-t="privacy"></p>
+  <a class="textlink" id="readme"><span data-t="read"></span><svg><use href="#away"/></svg></a>
+  </div>
+</section>
+</main>
+<footer class="wrap"><a href="#top" class="logo"><img src="mark.svg" alt="" width="28" height="28">Counterflow</a><small>APACHE 2.0 &nbsp; · &nbsp; COMMUNITY PROJECT</small><a href="https://github.com/zjj1280637679-ship-it/codex-counterflow/issues">Issues ↗</a></footer>
+<noscript><a href="play/levity.html">Play Levity</a> · <a href="media/counterflow.mp4">Watch MP4</a></noscript>
+<script src="copy.js"></script><script src="site.js"></script>
+</body></html>

@@ -1,0 +1,19 @@
+{
+  "source": {
+    "editRemoved": 6,
+    "editAdded": 7,
+    "editRows": 9,
+    "editChars": 88,
+    "editStartShiftAt": 68,
+    "editLeadingChars": 28,
+    "readRows": 28,
+    "readChars": 512,
+    "listedFiles": 14,
+    "scanFiles": 5,
+    "scanPerFile": 5,
+    "diffPerFile": 7,
+    "scanRows": 15,
+    "scanCandidates": 60,
+    "scanChars": 168
+  }
+}

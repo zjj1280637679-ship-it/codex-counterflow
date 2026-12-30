@@ -1,0 +1,29 @@
+/* Same round silhouette for every source. The outside halo has no mass. */
+.gravity-material[hidden]{display:none!important}
+.gravity-material{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;
+  background:
+    radial-gradient(ellipse 36% 12% at 38% 12%,#ffffffe0,#ffffff00 87%),
+    radial-gradient(ellipse 65% 60% at 42% 84%,#0000 60%,#ffffff0d 62%,#0000 65%),
+    radial-gradient(circle at 64% 42%,#090f20d9 3%,#0f1c3294 36%,#0000 61%),
+    radial-gradient(circle at 30% 18%,rgb(var(--hue)),rgb(var(--hue) / .35) 23%,#0a162b 64%,rgb(var(--hue) / .7) 84%,#ecffff 104%),
+    #101725;
+  box-shadow:inset 0 0 0 1px rgb(var(--hue) / .65),inset 0 -.16em .27em -.15em rgb(var(--hue) / .86),0 .08em .3em -.12em #0009,0 0 .14em -.05em rgb(var(--hue) / .5);
+  transition:opacity .2s}
+.gravity-material::before,.gravity-material::after{position:absolute;content:"";border-radius:50%;inset:0}
+.gravity-material::before{background:radial-gradient(circle at 28% 24%,white 0%,transparent 5%),radial-gradient(ellipse 41% 22% at 50% 90%,rgb(var(--hue) / .5),transparent 70%);transform:rotate(-24deg)}
+.gravity-material::after{inset:1%;border-top:.014em solid #eaffffe0;border-left:.009em solid rgb(var(--hue) / .62);transform:rotate(6deg)}
+[data-theme="light"] .gravity-material{background-color:#8291a8}
+.gravity-material>i{position:absolute;inset:0;border-radius:50%;opacity:var(--out);
+  background:
+    radial-gradient(circle at 47% 46%,#fffee5 1%,#fff3cf 5%,rgb(var(--hue) / .84) 16%,transparent 46%),
+    radial-gradient(circle,#fff4d115 21%,#ffe8b98f 22%,transparent 24%,transparent 41%,#ffffff50 42%,transparent 44%),
+    radial-gradient(circle at 52% 55%,rgb(var(--hue) / .7),rgb(var(--hue) / .15) 52%,#21080c55 67%,#0000 75%);
+  box-shadow:inset 0 0 .09em rgb(var(--hue) / .9)}
+main:has(.row.picture,.row[data-mark=add],.row[data-mark=del]) .gravity-material{opacity:.28}
+.gravity-guide{position:absolute;inset:0;width:100%;height:100%;opacity:.48}
+main[data-occupied] .gravity-guide{display:none}
+#settings :is(.grav-force,.grav-size) button{overflow:hidden;text-overflow:ellipsis}
+#settings .grav-path{grid-template-columns:repeat(3,1fr)}
+#settings .grav-path button:disabled{cursor:default;opacity:.42}
+
+.gravity-face{position:absolute;inset:0 auto auto 0;transform-origin:0 0;pointer-events:none}

@@ -1,0 +1,41 @@
+{
+  "field": {
+    "maxGain": 1,
+    "maxStrength": 32,
+    "maxReach": 32,
+    "minRadiusPx": 0.5,
+    "minStrength": 0.001,
+    "linkOpacity": true,
+    "depthStart": 0.06,
+    "depthEnd": 1,
+    "reachRadii": 1.75,
+    "reachRows": 0.78,
+    "pullRadii": 0.58,
+    "pullRows": 0.74,
+    "maxSlope": 0.53,
+    "maxShiftRows": 0.68,
+    "maxConvergenceRows": 0.53,
+    "maxAngleRad": 0.34,
+    "lockMarginRows": 0.24,
+    "lockApproach": 0.44
+  },
+  "space": {
+    "nearZ": 0.24,
+    "farZ": 64,
+    "linearOrderZ": 9.9,
+    "maxScale": 100,
+    "maxBlurPx": 32,
+    "maxLocalBlurPx": 40,
+    "maxVeil": 0.88,
+    "maxFogGain": 8,
+    "maxFogStops": 64,
+    "maxDpr": 2,
+    "pixelBudget": 1900000,
+    "pointerMaxX": 32,
+    "pointerMaxY": 26,
+    "pointerFractionX": 0.1,
+    "pointerFractionY": 0.1,
+    "cameraStepMs": 64,
+    "cameraEaseMs": 180
+  }
+}

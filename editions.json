@@ -1,0 +1,25 @@
+{
+  "tape": {
+    "skin": "none",
+    "packs": []
+  },
+  "zephyr": {
+    "skin": "zephyr",
+    "packs": [
+      "mist",
+      "horizon",
+      "zephyr",
+      "gravity"
+    ]
+  },
+  "levity": {
+    "skin": "zephyr",
+    "packs": [
+      "mist",
+      "horizon",
+      "zephyr",
+      "gravity",
+      "white-dragon"
+    ]
+  }
+}

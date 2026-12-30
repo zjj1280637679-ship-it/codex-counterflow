@@ -1,0 +1,8 @@
+{
+  "api": 1,
+  "id": "gravity",
+  "title": "引力与斥力",
+  "config": true,
+  "scripts": ["score.js", "stage.js"],
+  "kind": "tool"
+}

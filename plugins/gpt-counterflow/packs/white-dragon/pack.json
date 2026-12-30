@@ -1,0 +1,4 @@
+{
+  "api":1, "id":"white-dragon", "kind":"tool", "title":"白龙 GPT",
+  "assets":true, "config":true, "scripts":["choreography.js","stage.js"]
+}

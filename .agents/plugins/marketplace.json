@@ -1,0 +1,20 @@
+{
+  "name": "counterflow",
+  "interface": {
+    "displayName": "Counterflow · 逆流画布"
+  },
+  "plugins": [
+    {
+      "name": "gpt-counterflow",
+      "source": {
+        "source": "local",
+        "path": "./plugins/gpt-counterflow"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

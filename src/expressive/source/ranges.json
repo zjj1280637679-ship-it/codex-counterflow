@@ -1,0 +1,17 @@
+{
+  "source.editRemoved": [1,255,"int"],
+  "source.editAdded": [1,255,"int"],
+  "source.editRows": [2,255,"int"],
+  "source.editChars": [4,2048,"int"],
+  "source.editStartShiftAt": [0,2048,"int"],
+  "source.editLeadingChars": [0,2048,"int"],
+  "source.readRows": [1,255,"int"],
+  "source.readChars": [1,2048,"int"],
+  "source.listedFiles": [1,255,"int"],
+  "source.scanFiles": [1,255,"int"],
+  "source.scanPerFile": [1,255,"int"],
+  "source.diffPerFile": [1,255,"int"],
+  "source.scanRows": [1,255,"int"],
+  "source.scanCandidates": [1,512,"int"],
+  "source.scanChars": [1,2048,"int"]
+}

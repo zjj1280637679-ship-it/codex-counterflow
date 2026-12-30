@@ -1,0 +1,44 @@
+/* All controls live inside the existing gear panel. They never own paper geometry. */
+#settings #options [hidden]{display:none}
+#settings #choice-tabs{margin:0 0 11px;padding:0;border-radius:0;border-bottom:1px solid var(--rim);background:none;gap:10px}
+#settings #choice-tabs button{height:30px;border-radius:0;box-shadow:none;background:none;border-bottom:2px solid transparent}
+#settings #choice-tabs [aria-pressed=true]{border-bottom-color:var(--accent);color:var(--accent)}
+#part-list,#actor-parts{display:flex;gap:4px;grid-column:1/-1;flex-wrap:wrap}
+#settings [data-part]{font-size:11px;min-height:25px;padding:1px 6px;background:var(--inset);flex:auto;gap:4px;color:var(--dim)}
+#settings [data-part]::before{content:"";width:5px;height:5px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1px currentColor}
+#settings [data-part][aria-checked=true]{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+#settings [data-part][aria-checked=true]::before{background:currentColor}
+#settings #source-card button:disabled,#settings [data-part]:disabled{opacity:.46;cursor:default}
+#source-card{font-size:12px}
+.source-status{display:flex;align-items:center;justify-content:space-between;font-weight:600;gap:6px}
+.source-status b{color:var(--accent);font-size:11px;flex:none}
+.source-trace,.choice-tip{font-size:11px;line-height:1.58;color:var(--dim);margin:5px 0 0;overflow-wrap:anywhere}
+.choice-tip:empty{display:none}
+.source-trace{max-height:78px;overflow:auto;scrollbar-width:thin}
+.source-presets{display:flex;gap:4px;margin:10px 0}
+#settings .source-presets button{flex:auto;min-height:26px;background:var(--inset);border-radius:7px;font-size:11px;padding:2px}
+#settings .source-presets [aria-pressed=true]{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-weight:600}
+.source-groups{border-top:1px solid var(--rim);margin-bottom:9px}
+.source-group{border-bottom:1px solid var(--rim)}
+.source-head{display:flex;align-items:center;gap:6px}
+#settings .source-open{flex:1;font-size:12px;justify-content:start;min-height:33px}
+#settings .source-open span{margin-left:auto;color:var(--dim);font-size:11px}
+#settings .source-open::before{content:"";flex:none;width:5px;height:5px;transform:rotate(45deg);border-top:1.4px solid;border-right:1.4px solid;margin:0 3px 0 1px;color:var(--dim)}
+#settings .source-open[aria-expanded=true]::before{transform:rotate(135deg)}
+#settings .source-open[aria-expanded=true]{color:var(--accent)}
+#settings .source-toggle{width:27px;height:31px;flex:none}
+#settings .source-toggle::before,#settings .source-field::before{
+  content:"";display:grid;place-content:center;box-sizing:border-box;width:15px;height:15px;border-radius:5px;
+  flex:none;color:var(--bg);font-weight:700;font-size:11px;border:1px solid color-mix(in srgb,var(--dim) 60%,transparent)
+}
+#settings #source-card [aria-checked=true]::before{content:"✓";border-color:var(--accent);background:var(--accent)}
+#settings #source-card [aria-checked=mixed]::before{content:"−";border-color:var(--accent);background:var(--accent)}
+.source-body{background:var(--inset);border-radius:9px;margin:0 0 7px;padding:5px 9px 8px}
+#settings .source-field{justify-content:start;min-height:28px;gap:9px;width:100%;text-align:left}
+#settings .source-field::before{height:14px;width:14px;border-radius:4px}
+#settings #source-card button:not(:disabled):hover,#settings [data-part]:not(:disabled):hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+#settings .source-clear{color:var(--dim);margin-top:6px;font-size:11px;width:100%;min-height:26px}
+@media(forced-colors:active){
+  #settings #source-card [aria-checked]::before{border-color:ButtonText;color:ButtonText}
+  #settings [data-part][aria-checked=true]{outline:1px solid Highlight}
+}

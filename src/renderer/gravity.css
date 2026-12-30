@@ -1,0 +1,11 @@
+/* Source text still determines all row geometry and remains the only text in the log. */
+#roll .row:has(.arc){contain:layout style;overflow:visible}
+#roll .txt:has(.arc){overflow:visible}
+#roll .part.projected{opacity:0}
+.arc{display:block;position:absolute;inset:auto 0 auto 0;height:var(--pitch);pointer-events:none;white-space:pre;line-height:var(--pitch)}
+.arc i{display:block;position:absolute;top:0;height:100%;line-height:inherit;font-style:normal;transform-origin:50% 50%}
+.arc i::before{content:attr(data-glyph)}
+#roll .row[data-mark=read] .txt:has(.arc)::after{display:none}
+#roll .row[data-mark=read] .txt:has(.arc)::before{position:absolute;content:"";inset:0;background:linear-gradient(90deg,transparent calc(var(--travel) + 1%),rgba(var(--r),.12) calc(var(--travel) + 20%),transparent calc(var(--travel) + 32%))}
+@media print{.arc{display:none!important}#roll .part.projected{opacity:1!important}}
+@media(prefers-reduced-motion:reduce){.arc{display:none!important}#roll .part.projected{opacity:1!important}}

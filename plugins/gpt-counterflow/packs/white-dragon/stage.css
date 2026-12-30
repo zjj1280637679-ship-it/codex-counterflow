@@ -1,0 +1,62 @@
+/* The figure and the emitter are small, separate optical elements. The ray never
+   inherits the figure's bobbing animation or the atmospheric perspective. */
+.wd-player,.wd-core,.wd-hit,.wd-ray{
+  position:absolute;left:0;top:0;pointer-events:none;user-select:none;line-height:0;
+  --tone:#cebcff;--light:color-mix(in srgb,var(--tone) 35%,white);
+}
+.wd-player,.wd-core,.wd-hit{width:0;height:0}
+.wd-player{filter:brightness(var(--stage-light));isolation:isolate}
+.wd-pose,.wd-arc,.wd-halo,.wd-cradle,.wd-orbit,.wd-gem,.wd-aura,.wd-hit::before,.wd-hit::after{
+  position:absolute;top:0;left:0;transform:translate(-50%,-50%);display:block;pointer-events:none
+}
+.wd-pose{width:auto;max-width:none}
+.wd-cradle{width:0;height:0;transform-origin:center;animation:wd-breathe var(--breath) ease-in-out infinite}
+.wd-halo{
+  width:1.17em;height:1.17em;border-radius:50%;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--tone) 25%,transparent),#bea0ff19 53%,transparent 92%);
+}
+.wd-arc{
+  width:.76em;height:.76em;border:1px solid;color:color-mix(in srgb,var(--tone) 38%,transparent);
+  border-left-color:transparent;border-bottom-color:transparent;transform:translate(-50%,-56%) rotate(-22deg);border-radius:50%;
+}
+.wd-arc::before,.wd-arc::after{content:"";position:absolute;width:.03em;height:.03em;transform:rotate(45deg);background:var(--light);box-shadow:0 0 .04em var(--tone)}
+.wd-arc::before{left:13%;top:13%}.wd-arc::after{right:-.016em;top:48%}
+.wd-cradle,.wd-core,.wd-ray,.wd-hit{will-change:transform}
+@keyframes wd-breathe{
+  0%,100%{transform:translateY(var(--bob)) rotate(var(--lean))}
+  50%{transform:translateY(calc(-1 * var(--bob))) rotate(calc(-1 * var(--lean)))}
+}
+.wd-core{filter:drop-shadow(0 0 2px var(--tone))}
+.wd-aura{
+  width:2.5em;height:2.5em;border-radius:50%;
+  background:radial-gradient(closest-side,var(--tone),transparent 78%);opacity:.32;
+}
+.wd-orbit{
+  width:1.22em;height:1.22em;border-radius:50%;border:1px solid var(--tone);
+  border-left-color:transparent;border-right-color:transparent;transform:translate(-50%,-50%) rotate(var(--heading));
+}
+.wd-orbit::after{content:"";position:absolute;right:-.18em;top:calc(50% - .08em);width:.16em;height:.16em;transform:rotate(45deg);background:var(--tone)}
+.wd-gem{
+  width:.8em;height:1.15em;clip-path:polygon(50% 0,63% 36%,100% 50%,63% 62%,50% 100%,37% 62%,0 50%,37% 36%);
+  background:linear-gradient(60deg,var(--tone) 9%,#fffcdf 41%,white 52%,var(--tone) 93%);
+  animation:wd-shimmer var(--pulse) ease-in-out infinite alternate
+}
+@keyframes wd-shimmer{from{transform:translate(-50%,-50%) scale(.85)}to{transform:translate(-50%,-50%) scale(1.1)}}
+.wd-ray{
+  width:100px;transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--tone),var(--light) 18%,var(--tone) 66%,var(--light));
+  box-shadow:0 0 4px var(--tone),0 0 10px color-mix(in srgb,var(--tone) 47%,transparent);
+}
+.wd-hit::before,.wd-hit::after{content:"";box-shadow:0 0 4px var(--tone)}
+.wd-hit::before{width:.73em;height:.73em;border:1px solid var(--tone);transform:translate(-50%,-50%) rotate(45deg);border-radius:15%}
+.wd-hit::after{width:.24em;height:.24em;background:var(--light);border-radius:50%}
+.wd-hit[data-point=scan]::before,.wd-hit[data-point=sweep]::before{
+  width:.12em;height:1em;border:0;background:var(--tone);transform:translate(-50%,-50%);
+}
+.wd-hit[data-point=scan]{opacity:.7}
+[data-theme=light] :is(.wd-hit,.wd-ray,.wd-core){--light:var(--tone)}
+[data-theme=light] .wd-pose{filter:drop-shadow(0 .014em .022em #412c6880)}
+@media (prefers-reduced-motion: reduce){
+  .wd-cradle,.wd-gem{animation:none}
+  .wd-ray,.wd-hit{display:none}
+}

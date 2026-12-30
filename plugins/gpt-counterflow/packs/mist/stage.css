@@ -1,0 +1,6 @@
+/* Ink on water. Only our own canvases receive contrast changes. */
+.wash{position:absolute;display:block;inset:-9%;width:118%;height:118%;pointer-events:none;transition:opacity .68s ease;transform-origin:70% 59%}
+main[data-occupied] .wash{opacity:.26}
+main[data-occupied] .wash[data-layer=near]{opacity:.15}
+[data-theme=light] main[data-occupied] .wash{opacity:.4}
+main[data-occupied] .wash{mask-image:linear-gradient(100deg,#000a,#000b 53%,#000 93%)}

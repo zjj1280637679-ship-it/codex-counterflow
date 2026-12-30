@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "groups": [
+    {"id":"shell","title":"终端命令","hint":"普通命令逐行展开。能识别的读文件、搜代码和改图操作归到各自的栏目。","fields":[
+      {"id":"command","name":"命令文本"},
+      {"id":"stdout","name":"输出正文"},
+      {"id":"exit","name":"结果与退出码","brief":true},
+      {"id":"duration","name":"用时","requires":"exit"}
+    ]},
+    {"id":"read","title":"阅读文件","hint":"直接阅读源码或文档时，只从命令已返回的内容取片段。","fields":[
+      {"id":"readName","name":"文件名","brief":true},
+      {"id":"readBody","name":"正文与行号"}
+    ]},
+    {"id":"edit","title":"文件改动","hint":"改动行用于红删绿写。关闭相邻原文后，不再为补上下文读取本地文件。","fields":[
+      {"id":"editName","name":"文件名与动作","brief":true},
+      {"id":"patch","name":"增删行"},
+      {"id":"around","name":"相邻原文","requires":"patch"}
+    ]},
+    {"id":"scan","title":"代码库扫描","hint":"文件列表、检索命中和已返回的差异。这里的差异只扫描，不触发改写。","fields":[
+      {"id":"scanName","name":"文件名与短路径","brief":true},
+      {"id":"hits","name":"命中行与差异"}
+    ]},
+    {"id":"image","title":"图片","hint":"查看、生成或编辑图片。关闭预览后不解码缩略图。图片中的文字不会自动打码。","fields":[
+      {"id":"imageName","name":"图片名与动作","brief":true},
+      {"id":"preview","name":"缩略图与前后对比"}
+    ]},
+    {"id":"ui","title":"检查界面","hint":"界面检查只传允许的文字和截图尺寸，不传桌面截图。","fields":[
+      {"id":"uiTitle","name":"检查标题","brief":true},
+      {"id":"uiScript","name":"检查脚本"},
+      {"id":"uiResult","name":"观测结果"},
+      {"id":"uiExit","name":"完成状态与用时"}
+    ]},
+    {"id":"web","title":"网页检索","hint":"实时记录通常只提供动作。历史源如有检索词或来源，仍需通过原有过滤。","fields":[
+      {"id":"webAction","name":"检索与查阅动作","brief":true},
+      {"id":"query","name":"检索词或页面地址"},
+      {"id":"sources","name":"来源标题与域名"}
+    ]},
+    {"id":"activity","title":"其他工作","hint":"只取工作类型和已有进度。子代理仅展示本对话记录的调度动作。","fields":[
+      {"id":"tool","name":"工具活动","brief":true},
+      {"id":"plan","name":"计划进度","brief":true},
+      {"id":"agent","name":"子代理动态","brief":true},
+      {"id":"compact","name":"上下文整理","brief":true}
+    ]}
+  ]
+}

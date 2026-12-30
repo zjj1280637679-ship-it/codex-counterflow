@@ -1,0 +1,20 @@
+main[data-module=horizon] .hz-plate{pointer-events:none;max-width:none;max-height:none;user-select:none;opacity:0;display:block}
+main[data-fx-horizon] .hz-plate{opacity:1}
+main[data-fx-horizon] .hz-plate[hidden]{display:none}
+.hz-sky{--palette:brightness(.39) saturate(1.1) hue-rotate(18deg)}
+.hz-ship{--palette:brightness(.53) saturate(.95) hue-rotate(14deg)}
+.hz-ship,.hz-lights{mask-image:linear-gradient(to right,transparent,#000 9%)}
+.hz-clouds,.hz-veil{--palette:brightness(.39) saturate(.85) hue-rotate(6deg)}
+.hz-range{--palette:brightness(.44) saturate(.9)}
+.hz-land{--palette:brightness(.48) saturate(.71) hue-rotate(15deg)}
+.hz-wheat{--palette:brightness(.60) saturate(.92) hue-rotate(-3deg)}
+:is(.hz-poppy-a,.hz-poppy-b,.hz-poppy-c){--palette:brightness(.58) saturate(.81)}
+.hz-stars,.hz-windows,.hz-lights{mix-blend-mode:screen}
+main[data-module=horizon] .hz-wash{inset:0;background:linear-gradient(#0c174440,#23377520 42%,#142e6c43 53%,#081c3f42)}
+main[data-module=horizon][data-occupied] .hz-wash{background:linear-gradient(100deg,#06102dc4,#0a163288 36%,#11204f1a 82%),linear-gradient(#111c4819,#25366d24 42%,#0e275950 59%,#0a183a42)}
+main[data-module=horizon] .row :is(.txt,.arc,.n){text-shadow:0 0 2px #081839,0 0 6px #081632}
+[data-theme=light] main[data-module=horizon] .hz-plate{--palette:brightness(1)}
+[data-theme=light] main[data-module=horizon] .hz-wash{background:none}
+[data-theme=light] main[data-module=horizon][data-occupied] .hz-wash{background:linear-gradient(100deg,#fffdf4c5 0%,#fffdf29c 28%,#fffdf343 57%,#ffffff00 87%)}
+[data-theme=light] main[data-module=horizon] .row :is(.txt,.arc,.n){text-shadow:0 0 3px #fff,0 0 6px #fffff5,0 1px 1px #fffc}
+.hz-butterfly{filter:drop-shadow(0 2px 2px #01103050) drop-shadow(0 0 1px #bbefff70)}

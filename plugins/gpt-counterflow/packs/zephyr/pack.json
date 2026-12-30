@@ -1,0 +1,5 @@
+{
+  "api":1, "id":"zephyr", "kind":"skin", "title":"云帆麦浪 · 长风",
+  "scripts":["wings.js","stage.js","sky.js","wind.js","flight.js"],
+  "assets":true, "config":true
+}

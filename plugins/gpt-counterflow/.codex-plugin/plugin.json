@@ -1,0 +1,23 @@
+{
+  "name": "gpt-counterflow",
+  "version": "0.12.0-preview.1",
+  "description": "A local, thread-scoped working canvas for Codex. 逆流画布 · 代码、文档与图片。",
+  "author": {
+    "name": "zjj1280637679-ship-it"
+  },
+  "mcpServers": "./.mcp.json",
+  "requires_local_executor": true,
+  "interface": {
+    "displayName": "GPT · 逆流画布",
+    "shortDescription": "A rolling work canvas · 逆流画布",
+    "brandColor": "#6ECDB5",
+    "category": "Productivity",
+    "developerName": "zjj1280637679-ship-it",
+    "capabilities": [
+      "Read"
+    ]
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://zjj1280637679-ship-it.github.io/codex-counterflow/",
+  "repository": "https://github.com/zjj1280637679-ship-it/codex-counterflow"
+}

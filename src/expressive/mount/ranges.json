@@ -1,0 +1,5 @@
+{
+  "mount.partLimit": [0, 32768, "int"],
+  "mount.packLimit": [0, 4096, "int"],
+  "mount.scriptLimit": [0, 4096, "int"]
+}

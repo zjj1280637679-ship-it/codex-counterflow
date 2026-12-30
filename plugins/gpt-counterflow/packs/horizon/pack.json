@@ -1,0 +1,9 @@
+{
+  "api": 1,
+  "id": "horizon",
+  "title": "云帆麦浪",
+  "kind": "skin",
+  "scripts": ["wings.js", "stage.js", "flight.js"],
+  "config": true,
+  "assets": true
+}

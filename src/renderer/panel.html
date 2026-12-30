@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN" data-default="none">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPT · 逆流画布</title>
+<style>
+:root{color-scheme:dark;--bg:#101216;--ink:#e2e7ee;--muted:#8995a8;--pitch:31px;--font:13px;--left:52px;--pad:14px;--r:115,177,250;--mono:"Cascadia Mono",Consolas,"Microsoft YaHei UI",monospace;background:var(--bg);color:var(--ink)}
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;caret-color:transparent;touch-action:none;overscroll-behavior:none}
+html,body,main,#port,#roll{position:fixed;inset:0;margin:0;overflow:hidden;overflow:clip;outline:none}
+body{font:450 var(--font)/var(--pitch) var(--mono);font-variant-numeric:tabular-nums;font-variant-ligatures:none;font-kerning:none;cursor:default;-webkit-font-smoothing:antialiased}
+main{pointer-events:none;isolation:isolate;background:radial-gradient(ellipse at 112% 5%,#6475bb0c,transparent 55%),radial-gradient(ellipse at -15% 105%,#4772980a,transparent 44%)}
+#port{contain:strict}
+#roll{position:absolute}
+#notice{position:absolute;inset:auto var(--pad) 6% var(--pad);font-size:.91em;text-align:center;color:var(--muted)}
+main[data-occupied] #notice:not(:empty){text-align:right;bottom:0;background:linear-gradient(90deg,transparent,var(--bg) 35%)}
+.row{position:absolute;inset:0 0 auto 0;display:flex;align-items:stretch;white-space:pre;contain:layout style paint;overflow:clip;transition:opacity .55s;--r:119,171,247}
+.row[data-age="1"]{opacity:.61}
+.row[data-age="2"]{opacity:.38}
+.row[data-source=context] .txt{opacity:.86}
+.row[data-source=context]:is([data-mark],[data-diff]) .txt{opacity:1}
+.row[data-pending]:not([data-age="0"]){opacity:.74}
+.row[data-mark]{opacity:1!important;transition-duration:.075s}
+.row>.n{display:block;width:var(--left);flex:none;text-align:right;padding-right:calc(var(--pad)*.83);font-size:.91em;color:#738096}
+.txt{display:block;min-width:0;flex:1;line-height:var(--pitch);overflow:clip;position:relative;padding-right:var(--pad);unicode-bidi:isolate}
+.part{display:block;height:var(--pitch);white-space:pre}
+.row.file{align-items:center;gap:.73em;padding:0 var(--pad);font-size:.89em;line-height:1.35;color:#97a3b5}
+.file>.path{display:block;overflow:hidden;text-overflow:ellipsis;max-width:80%}
+.row.file .status{font-size:.89em;color:#7c899c}
+.kw{color:#93a3ff}.type{color:#7ac4fb}.fn{color:#f4f6fb}.str{color:#64d6a1}.num{color:#f8c775}.com{color:#8793a8}.pun{color:#b6c2d1}.key{color:#97caf8}.op{color:#bbacf8}
+.out .txt{color:#b5c0d0}.cmd .n,.ok .n,.ok .txt{color:#77d5ac}.cmd .txt{color:#dbe8f4}.ui .n,.find .n{color:#b3acfd}
+.err .txt,.err .n{color:#ff968e}.run .txt{color:#f3c779}.wait .txt{color:#8494ad}.src .txt{color:#a7bbc9}
+.row[data-mark]::before{position:absolute;content:"";inset:0;box-shadow:inset 2.5px 0 rgb(var(--r));background:linear-gradient(90deg,rgba(var(--r),.18),rgba(var(--r),.05) 69%,transparent)}
+.row[data-mark] .n{color:rgb(var(--r))}
+.row[data-diff="add"]{--r:77,219,147}.row[data-diff="del"]{--r:255,115,116}
+.row[data-diff="add"]:not([data-mark]){background:linear-gradient(90deg,rgba(77,219,147,.062),transparent 76%);box-shadow:inset 1.6px 0 #60dfa973}
+.row[data-mark] .n{position:relative}
+.caret{display:inline-block;vertical-align:-.2em;height:1.25em;width:1.8px;margin-left:.5px;background:rgb(var(--r))}
+b{font-weight:600;color:#edf3fd} .check{color:#76dcba}
+.row.file .status{white-space:nowrap;flex-shrink:0;color:#8294ab}
+.row.file .path{min-width:0}
+.row.file .status:empty{display:none}
+.row.file::before{content:"";height:1px;order:1;flex:1;min-width:.6em;background:linear-gradient(90deg,#9db8da38,#95aed90a)}
+.row.file .status{order:2}
+.prose .txt{color:#dce1e9;font-weight:400}
+.doc-sigil{color:#85adce}
+.doc-head{color:#f8f7f4;font-weight:670}
+.doc-quote{color:#a6c2df}
+.source .txt{color:#a5c9e8}
+.row[data-source=minus]{--r:255,122,126}
+.row[data-source=plus]{--r:86,214,156}
+.row[data-source=minus] .n,.row[data-source=plus] .n{color:rgb(var(--r))}
+.row[data-source=minus] .n::before{content:'− ';color:#ed9396}
+.row[data-source=plus] .n::before{content:'+ ';color:#74cca5}
+/* Travel is a fraction of the text box. Translate by the equivalent fraction
+   of the stripe itself. This does not relayout a single glyph. */
+.row[data-mark=read] .txt::after{--stripe:.32;--peak:66%;content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(var(--r),.16) var(--peak),rgba(var(--r),.035) 88%,transparent);width:calc(var(--stripe) * 100%);transform:translateX(calc(var(--travel,-45%) / var(--stripe)));pointer-events:none}
+.row.prose[data-mark=read]{--r:168,166,248}
+.caret{margin:0;width:0;position:relative;vertical-align:-.22em}
+.caret::after{content:"";position:absolute;inset:0 auto 0 -.5px;width:1.6px;background:rgb(var(--r))}
+.row.picture{padding:calc(var(--pitch)*.1) var(--pad) calc(var(--pitch)*.15);contain:strict}
+.negative{isolation:isolate;position:relative;flex:1;overflow:clip;display:grid;place-items:center}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.photo-note{font-size:.93em;color:#8595a9}
+.wipe .photo:last-of-type{clip-path:inset(0 calc(100% - var(--cut,0%)) 0 0)}
+.wipe .photo:first-of-type{clip-path:inset(0 0 0 var(--cut,0%))}
+.sweep{position:absolute;opacity:var(--visibility,0);pointer-events:none}
+.wipe .sweep{height:100%;top:0;width:1.55px;left:var(--cut);background:#fff8e8}
+.wipe .sweep::before,.wipe .sweep::after{content:"";position:absolute;top:0;left:-5px;width:12px;height:6px;background:#fff8e8;clip-path:polygon(0 0,100% 0,50% 100%)}
+.wipe .sweep::after{top:auto;bottom:0;transform:rotate(180deg)}
+.look .sweep{top:var(--cut);left:0;right:0;height:1px;background:#d0e9ffbd}
+.look .sweep::after{content:"";position:absolute;bottom:0;height:calc(var(--pitch)*1.3);width:100%;background:linear-gradient(0deg,#a1cdff24,transparent)}
+/* DISPLAY_STYLE */
+/* STAGE_STYLE */
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main aria-label="GPT 逆流画布 · 浮力卷轴" role="log" aria-readonly="true" aria-live="off">
+<div id="deep" class="sheet scene" data-layer="far" aria-hidden="true"></div>
+<div id="orbit" class="sheet scene" data-layer="environment" aria-hidden="true"></div>
+<div id="terrace" class="sheet scene" data-layer="environment" aria-hidden="true"></div>
+<div id="dust" class="sheet scene" data-layer="environment" aria-hidden="true"></div>
+<div id="paper" class="sheet" data-layer="code">
+  <div id="port"><div id="roll"></div></div>
+  <div id="notice" role="status"></div>
+</div>
+<div id="glass" class="sheet" data-layer="near" aria-hidden="true"></div>
+</main>
+<div id="settings">
+  <button type="button" id="gear" aria-label="画布设置" title="画布设置" aria-expanded="false" aria-controls="options">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m10 2-.63 2.39-2.55 1.47-2.4-.63-2 3.46 1.76 1.76v3.1l-1.76 1.76 2 3.46 2.4-.63 2.55 1.47L10 22h4l.63-2.39 2.55-1.47 2.4.63 2-3.46-1.76-1.76v-3.1l1.76-1.76-2-3.46-2.4.63-2.55-1.47L14 2Z"/>
+      <circle cx="12" cy="12" r="3.6"/>
+    </svg>
+  </button>
+  <div id="options" role="group" aria-label="画布设置" hidden>
+    <div id="choice-tabs" class="themes" role="group" aria-label="设置分类" hidden></div>
+    <div id="source-card" hidden></div>
+    <div id="appearance">
+    <div class="themes" role="group" aria-label="外观">
+      <button type="button" data-mode="light" aria-pressed="false" title="浅色实底 · 亮雾">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>白天
+      </button>
+      <button type="button" data-mode="dark" aria-pressed="true" title="深色实底 · 暗雾">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1a9 9 0 1 0 10.2 10.2Z"/></svg>黑夜
+      </button>
+    </div>
+    <div class="density">
+      <label for="rows">可见行数</label>
+      <output id="count" for="rows"></output>
+      <button type="button" id="auto" aria-pressed="true" title="按窗口大小自动调整行数">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.4 8.4 0 1 1 1.25 7.1"/></svg>自动
+      </button>
+    </div>
+    <input id="rows" type="range" step="1" aria-describedby="row-hint">
+    <div id="row-hint"><span>少行 · 大字</span><span>多行 · 小字</span></div>
+    <div id="spatial" hidden>
+      <div class="illumination">
+        <label for="brightness">舞台亮度</label>
+        <input id="brightness" type="range" min="25" max="150" step="1" value="100">
+        <button id="normal" type="button" aria-label="还原舞台亮度" title="还原为 100%">100%</button>
+      </div>
+      <div class="illumination">
+        <label for="fog">纵深雾量</label>
+        <input id="fog" type="range" min="0" max="100" step="1" value="0">
+        <button id="fog-reset" type="button" aria-label="还原纵深雾量">0%</button>
+      </div>
+      <div class="pick-skin">
+        <label for="skin">画布皮肤</label>
+        <select id="skin"><option value="none">无皮肤</option></select>
+      </div>
+      <button type="button" id="environment" role="switch" aria-checked="true">
+        空间背景<span aria-hidden="true"></span>
+      </button>
+      <button type="button" id="rehearse" title="在当前画布预演一次跨层穿梭">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5 19 12 7 19.5Z"/></svg><span>穿梭预演</span>
+      </button>
+      <div id="part-list" hidden></div>
+      <div id="toolbuttons" hidden></div>
+      <div id="tool-panel" hidden></div>
+      <div id="field-gain" class="illumination">
+        <label for="pull">形变强度</label>
+        <input id="pull" type="range" min="0" max="100" step="1" value="100">
+        <button id="pull-reset" type="button" aria-label="还原形变强度" title="还原为 100%">100%</button>
+      </div>
+      <div id="pack-note" role="status" hidden></div>
+    </div>
+    </div>
+  </div>
+</div>
+<script>
+'use strict'
+/* PACK_REGISTRY */
+const captureBook=[/* CAPTURE_BOOK */][0]
+</script>
+<!-- OPTIONAL_MODULES -->
+<script>
+'use strict'
+/* TERMINAL_SCRIPT */
+</script>
+<script>
+'use strict';
+/* DEPTH_SCRIPT */
+</script>
+<script>
+/* CONNECTION_SCRIPT */
+</script>
+</body>
+</html>

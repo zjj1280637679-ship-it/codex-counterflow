@@ -1,0 +1,110 @@
+/* Keep the page palette separate from decoded pixels and comparison masks. */
+:root{
+  --panel:#1c2027;--inset:#12151b;--chosen:#303742;--rim:#ffffff16;
+  --dim:#a3adbd;--accent:#83dcbc;--track:#414956;--shadow:#0005;
+  --edge:42px;
+}
+:root[data-theme="light"]{
+  color-scheme:light;--bg:#f8f9fc;--ink:#253144;--muted:#5a687c;
+  --panel:#fff;--inset:#eef1f6;--chosen:#fff;--rim:#21324c1a;
+  --dim:#55657b;--accent:#00795f;--track:#d6dde7;--shadow:#2e3d541f;
+}
+/* The host may composite html/body/main as transparent. Paint inside the
+   isolated stage, behind even the farthest traveller, without a light or fog filter. */
+main::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-color:var(--stage-base,var(--bg));
+}
+[data-theme="light"] .row{--r:32,100,193}
+[data-theme="light"] .row[data-age="1"]{opacity:.72}
+[data-theme="light"] .row[data-age="2"]{opacity:.49}
+[data-theme="light"] .row>.n{color:#697990}
+[data-theme="light"] .file,[data-theme="light"] .row.file .status,[data-theme="light"] .photo-note{color:#566780}
+[data-theme="light"] .row.file::before{background:linear-gradient(90deg,#6b7f9b52,#6b7f9b12)}
+[data-theme="light"] .kw{color:#6044ad}
+[data-theme="light"] .type,[data-theme="light"] .key{color:#075caa}
+[data-theme="light"] .fn{color:#123c6c}
+[data-theme="light"] .str,[data-theme="light"] .check{color:#00714d}
+[data-theme="light"] .num,[data-theme="light"] .run .txt{color:#995009}
+[data-theme="light"] .com,[data-theme="light"] .wait .txt{color:#647287}
+[data-theme="light"] .pun{color:#435776}
+[data-theme="light"] .op,[data-theme="light"] :is(.ui,.find) .n{color:#7845a6}
+[data-theme="light"] :is(.src,.out) .txt{color:#405473}
+[data-theme="light"] .cmd .n,[data-theme="light"] .ok :is(.n,.txt){color:#006c50}
+[data-theme="light"] :is(.cmd,.prose) .txt{color:#24344b}
+[data-theme="light"] .err :is(.n,.txt){color:#af3544}
+[data-theme="light"] :is(b,.doc-head){color:#111f37}
+[data-theme="light"] :is(.doc-sigil,.doc-quote,.source .txt){color:#37638d}
+[data-theme="light"] .row.prose[data-mark=read]{--r:102,77,186}
+[data-theme="light"] .row:is([data-diff=add],[data-source=plus]){--r:0,120,77}
+[data-theme="light"] .row:is([data-diff=del],[data-source=minus]){--r:187,44,65}
+[data-theme="light"] .row[data-diff=add]:not([data-mark]){background:linear-gradient(90deg,rgba(var(--r),.082),transparent 76%);box-shadow:inset 1.6px 0 rgba(var(--r),.54)}
+[data-theme="light"] .row:is([data-mark],[data-source=minus],[data-source=plus]) .n,
+[data-theme="light"] .row[data-source] .n::before{color:rgb(var(--r))}
+
+/* The only interactive layer sits outside main. Its scale never follows the tape. */
+.row.file,.txt{padding-right:var(--edge)}
+.row.file .status{overflow:hidden;text-overflow:ellipsis;max-width:76%}
+#settings{
+  position:fixed;top:4px;right:7px;z-index:2;
+  font:400 13px/1.42 "Segoe UI","Microsoft YaHei UI",sans-serif;
+  font-variant-numeric:tabular-nums;color:var(--ink);
+}
+#settings button{
+  font:inherit;color:inherit;display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:0;border:0;background:transparent;border-radius:8px;cursor:pointer;
+}
+#settings svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#settings :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#settings #gear{
+  width:28px;height:28px;border-radius:50%;color:var(--dim);
+  background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(8px);
+  border:1px solid var(--rim);transition:color .16s,background .16s;
+}
+#gear svg{width:16.5px;height:16.5px;transition:transform .24s}
+#settings #gear:is(:hover,[aria-expanded=true],:focus-visible){color:var(--ink);background:var(--chosen)}
+#gear[aria-expanded=true] svg{transform:rotate(30deg)}
+#options{
+  position:absolute;top:calc(100% + 6px);right:0;
+  width:min(244px,calc(100vw - 12px));padding:14px 15px 13px;
+  border:1px solid var(--rim);border-radius:15px;background:var(--panel);
+  box-shadow:0 10px 36px var(--shadow),0 2px 6px var(--rim);
+  transform-origin:96% 0;animation:show-settings .14s ease-out;
+}
+@keyframes show-settings{from{opacity:0;transform:translateY(-3px) scale(.984)}to{opacity:1;transform:none}}
+.themes{display:flex;gap:3px;padding:3px;border-radius:11px;background:var(--inset)}
+#settings .themes button{flex:1;height:30px;color:var(--dim)}
+#settings .themes button:hover{color:var(--ink)}
+#settings .themes [aria-pressed=true]{background:var(--chosen);color:var(--ink);box-shadow:0 1px 4px var(--shadow);font-weight:600}
+.themes [aria-pressed=true][data-mode=dark] svg{color:#b6c5ff}
+.themes [aria-pressed=true][data-mode=light] svg{color:#b96c03}
+.density{display:flex;align-items:center;gap:8px;margin-top:14px}
+#count{color:var(--accent);font-weight:600}
+#settings #auto{margin-left:auto;gap:3px;height:24px;padding:0 5px;font-size:12px;color:var(--dim)}
+#auto svg{width:13px;height:13px;stroke-width:2}
+#settings #auto:hover{background:var(--inset);color:var(--ink)}
+#settings #auto[aria-pressed=true]{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+:is(#rows,#brightness,#pull,#fog){
+  display:block;width:100%;height:26px;padding:0;margin:2px 0 0;
+  appearance:none;cursor:pointer;outline-offset:1px;border-radius:6px;
+  background:linear-gradient(to right,var(--accent) var(--end),var(--track) var(--end)) center / 100% 4px no-repeat;
+  --end:calc(7px + (100% - 14px)*var(--fraction,0));
+}
+:is(#rows,#brightness,#pull,#fog)::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--panel),0 1px 5px var(--shadow)}
+:is(#rows,#brightness,#pull,#fog)::-moz-range-thumb{width:14px;height:14px;border:2px solid var(--panel);border-radius:50%;background:var(--accent)}
+#row-hint{display:flex;justify-content:space-between;font-size:11px;color:var(--dim)}
+@media(max-width:220px),(max-height:200px){
+  #options{padding:9px}
+  .density{margin-top:6px;gap:4px}
+  #settings{font-size:12px}
+  #settings #auto{padding:0 2px}
+  #auto svg{display:none}
+}
+@media(max-height:172px){
+  #options{top:0;right:33px;width:min(244px,calc(100vw - 43px));padding:6px}
+  #row-hint{display:none}
+}
+@media(forced-colors:active){
+  :is(#rows,#brightness,#pull,#fog){appearance:auto}
+  #settings button[aria-pressed=true]{outline:1px solid Highlight}
+}
