@@ -8,7 +8,12 @@
 
 [ブラウザで試す](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=ja#stage)　 ·　 [3 版の比較動画](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=ja#film)　 ·　 [プレビュー版を入手](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/tag/v0.12.0-preview.1)
 
-[![夜の麦畑と白い竜](site/media/cover.jpg)](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=ja#stage)
+<a href="https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=ja#stage">
+  <picture>
+    <source media="(max-width: 620px)" srcset="docs/levity.gif">
+    <img src="docs/counterflow.gif" alt="麦畑を蝶が舞い、コードが浮かび上がる。灯台の点灯条件を書き換える行を白い竜の星が指し示す。">
+  </picture>
+</a>
 
 [オフライン展示 · 3 版のデモと字幕動画](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.1/counterflow-gallery.zip)  ·  **index.html**
 

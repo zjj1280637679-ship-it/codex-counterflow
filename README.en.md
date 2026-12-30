@@ -8,7 +8,12 @@
 
 [Try in your browser](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=en#stage)　 ·　 [Watch the comparison](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=en#film)　 ·　 [Download preview](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/tag/v0.12.0-preview.1)
 
-[![Levity hovering above the fields at night](site/media/cover.jpg)](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=en#stage)
+<a href="https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=en#stage">
+  <picture>
+    <source media="(max-width: 620px)" srcset="docs/levity.gif">
+    <img src="docs/counterflow.gif" alt="A butterfly crosses the field as code rises. Levity’s star tracks the edit to the lighthouse switch.">
+  </picture>
+</a>
 
 [Offline gallery · 3 demos and captioned video](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.1/counterflow-gallery.zip)  ·  **index.html**
 

@@ -8,7 +8,12 @@
 
 [在线试玩](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=zh#stage)　 ·　 [观看三版同屏](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=zh#film)　 ·　 [预览版下载](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/tag/v0.12.0-preview.1)
 
-[![夜幕下的麦田、远舰与白龙](site/media/cover.jpg)](https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=zh#stage)
+<a href="https://zjj1280637679-ship-it.github.io/codex-counterflow/?lang=zh#stage">
+  <picture>
+    <source media="(max-width: 620px)" srcset="docs/levity.gif">
+    <img src="docs/counterflow.gif" alt="蝴蝶飞过麦田，代码上浮，白龙的浮游星指向正在改写的灯塔开关条件">
+  </picture>
+</a>
 
 [离线图文站 · 含三版试玩和字幕视频](https://github.com/zjj1280637679-ship-it/codex-counterflow/releases/download/v0.12.0-preview.1/counterflow-gallery.zip)  ·  **index.html**
 
